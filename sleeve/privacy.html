@@ -125,6 +125,9 @@ footer { color: var(--muted); font-size: 14px; padding: 0 0 48px; }
 <p>Sleeve works on its own with music files on your iPhone, and you can optionally connect Apple Music to bring your Apple Music library into it. Connecting is always your choice, and you can disconnect at any time in Sleeve › Profile › Music Services.</p>
 <p>With your permission, Sleeve uses Apple's MusicKit to show your Apple Music library, playlists, charts and recommendations, and to play them with your Apple Music subscription. Apple handles this access, and Apple's privacy policy applies to it. Sleeve never sees your Apple Account details. When you browse, search or play Apple Music, your iPhone communicates directly with Apple's services; nothing goes through our servers.</p>
 
+<h2>Song recognition (Microphone &amp; ShazamKit)</h2>
+<p>When you tap the song recognition button, Sleeve asks for access to your iPhone's microphone and uses Apple's ShazamKit to identify the song playing around you. Audio is converted on your iPhone into a short audio signature and sent to Apple's Shazam service to find a match. Sleeve does not record, store or upload microphone audio, and Apple's privacy policy applies to ShazamKit. You can revoke microphone access at any time in your iPhone's Settings › Sleeve.</p>
+
 <h2>Lyrics and music details</h2>
 <p>To show lyrics, Sleeve can look them up on LRCLIB (lrclib.net), a free, open lyrics database. It sends only the song's title, artist, album and length. You can turn this off in Profile › Find Lyrics Online.</p>
 <p>For your listening insights, Sleeve looks up a song's genre and release year. For Apple Music songs it asks Apple Music's catalog through MusicKit; for other songs it uses Apple's public iTunes Search service, sending only the song's title and artist. The answers are kept on your iPhone, so each song is looked up once.</p>
@@ -154,10 +157,10 @@ footer { color: var(--muted); font-size: 14px; padding: 0 0 48px; }
 <p>When you choose a photo for your profile or an album cover, Sleeve receives only the photo you pick. It is stored on your iPhone and, with sync on, in your private iCloud storage.</p>
 
 <h2>Notifications</h2>
-<p>Sleeve doesn't send you notifications. iCloud uses silent background notifications so changes made on another device can arrive; these are never shown and carry no personal content.</p>
+<p>If you turn on Weekly Insights reminders in Sleeve › Profile › Settings, Sleeve schedules local notifications directly on your iPhone to let you know when your weekly listening summary is ready. These notifications are created on-device and never sent from a server. iCloud also uses silent background notifications so changes made on another device can arrive; these are never shown and carry no personal content.</p>
 
-<h2>Crash reports</h2>
-<p>If you choose to share analytics with developers in your iPhone's settings, Apple may send us anonymous crash reports. Apple's privacy controls apply to these.</p>
+<h2>Feedback and diagnostics</h2>
+<p>If you choose to submit a feature suggestion or bug report in Sleeve › Profile › Help &amp; About, Sleeve sends the message you enter (and an optional contact email if you provide one) along with basic app version and iOS version information so we can respond or fix the issue. If you also choose to share analytics with developers in your iPhone's settings, Apple may send us anonymous crash reports. Apple's privacy controls apply to these.</p>
 
 <h2>Your choices and deletion</h2>
 <ul>
