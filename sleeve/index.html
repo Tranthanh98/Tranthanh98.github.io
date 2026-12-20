@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleeve · Your music, like a record collection</title>
+<meta name="description" content="Sleeve is a music player for iPhone that brings your music files, Apple Music and free music from Audius together, with mixes for every part of your day, synced lyrics and listening insights.">
+<meta property="og:title" content="Sleeve">
+<meta property="og:description" content="Your music, like a record collection. For iPhone.">
+<meta property="og:image" content="https://tranthanh98.github.io/sleeve/assets/hero.jpg">
+<link rel="icon" type="image/svg+xml" href="app-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+	--bg: #faf9f5; --surface: #f0eee6; --text: #141413; --muted: #5e5d59; --accent: #c96442;
+	--serif: "Source Serif 4", Georgia, serif;
+	--sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+	:root { color-scheme: dark; --bg: #1f1e1d; --surface: #2a2927; --text: #f0eee6; --muted: #a8a59b; --accent: #d97757; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.brand img { width: 32px; height: 32px; }
+nav a { color: var(--muted); font-size: 15px; margin-left: 20px; text-decoration: none; }
+
+.hero { text-align: center; padding: 72px 0 40px; }
+.hero .icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18); }
+h1 { font: 400 clamp(40px, 7vw, 68px)/1.05 var(--serif); letter-spacing: -0.02em; margin: 28px 0 16px; }
+.lede { color: var(--muted); font-size: clamp(18px, 2.4vw, 21px); max-width: 620px; margin: 0 auto; }
+.badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 10px 18px; border-radius: 999px; background: var(--surface); font-weight: 600; font-size: 15px; }
+.banner { margin: 40px 0 0; border-radius: 24px; overflow: hidden; }
+.banner img { display: block; width: 100%; height: auto; }
+
+h2 { font: 400 clamp(28px, 4vw, 38px)/1.2 var(--serif); letter-spacing: -0.01em; margin: 0 0 12px; }
+section { padding: 72px 0 0; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 28px; }
+.feature { background: var(--surface); border-radius: 18px; padding: 24px; }
+.feature h3 { font-size: 18px; margin: 0 0 6px; }
+.feature p { color: var(--muted); margin: 0; font-size: 16px; }
+
+.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px 0 12px; }
+.shots img { flex: 0 0 auto; width: 240px; height: auto; border-radius: 22px; scroll-snap-align: start; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); }
+
+.callout { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 18px 22px; margin-top: 24px; }
+.callout p { margin: 0; }
+footer { color: var(--muted); font-size: 14px; padding: 72px 0 48px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--muted); }
+@media (max-width: 600px) { nav a:first-child { display: none; } .shots img { width: 200px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+	<a class="brand" href="./"><img src="app-icon.svg" alt="" width="32" height="32">Sleeve</a>
+	<nav><a href="#features">Features</a><a href="#support">Support</a><a href="privacy.html">Privacy</a></nav>
+</header>
+
+<main>
+	<div class="hero">
+		<img class="icon" src="apple-touch-icon.png" alt="Sleeve app icon" width="112" height="112">
+		<h1>Your music,<br>like a record collection.</h1>
+		<p class="lede">Sleeve is a music player for iPhone. It brings your own music files, your Apple Music library and free music from independent artists on Audius together in one place, and plays every song on a spinning record.</p>
+		<span class="badge">For iPhone · iOS 18 or later</span>
+		<div class="banner"><img src="assets/hero.jpg" alt="Sleeve on iPhone: the record player and the Home page" width="1600" height="686"></div>
+	</div>
+
+	<section id="features">
+		<h2>Everything you listen to, in one place</h2>
+		<div class="features">
+			<div class="feature"><h3>All your music</h3><p>Add music files from the Files app or link a folder, connect Apple Music if you like, and discover free music from Audius, no account needed.</p></div>
+			<div class="feature"><h3>Mixes for your day</h3><p>Morning, midday, afternoon, evening: a mix for each part of the day and a Day Mix for each day of the week, made on your iPhone from what you listen to.</p></div>
+			<div class="feature"><h3>Every song on vinyl</h3><p>The player turns each song into a record with its cover as the label, with a queue, a sleep timer and smooth transitions between songs.</p></div>
+			<div class="feature"><h3>Synced lyrics</h3><p>Sing along with lyrics that follow the song line by line, from the song's own file or the open LRCLIB database.</p></div>
+			<div class="feature"><h3>Listening insights</h3><p>See your minutes, top songs, artists and genres, when you listen most and the sound you love, then share them as story-ready cards.</p></div>
+			<div class="feature"><h3>What's that song?</h3><p>Tap to identify the song playing around you with Apple's ShazamKit, then listen to it.</p></div>
+			<div class="feature"><h3>Share a song</h3><p>Turn the song you're playing into a beautiful card: the player, the record, or a few lines of its lyrics.</p></div>
+			<div class="feature"><h3>Yours, and private</h3><p>No Sleeve account, no ads, no tracking. Your listening stays on your iPhone, and in your own iCloud if you turn on sync.</p></div>
+		</div>
+	</section>
+
+	<section>
+		<h2>A closer look</h2>
+		<div class="shots">
+			<img src="assets/01-home.jpg" alt="Home with a mix for the evening" loading="lazy" width="506" height="1100">
+			<img src="assets/02-player.jpg" alt="The record player" loading="lazy" width="506" height="1100">
+			<img src="assets/04-daymix.jpg" alt="A mix made for your taste" loading="lazy" width="506" height="1100">
+			<img src="assets/09-lyrics.jpg" alt="Synced lyrics" loading="lazy" width="506" height="1100">
+			<img src="assets/05-insights.jpg" alt="Listening insights" loading="lazy" width="506" height="1100">
+			<img src="assets/06-share.jpg" alt="Sharing a song as a card" loading="lazy" width="506" height="1100">
+			<img src="assets/08-recognize.jpg" alt="Identifying a song" loading="lazy" width="506" height="1100">
+		</div>
+	</section>
+
+	<section id="support">
+		<h2>Support</h2>
+		<p>Questions, ideas or a problem with Sleeve? Send a suggestion or a bug report from the app in Profile › Help &amp; About, or email <a href="mailto:trantienthanh2412@gmail.com">trantienthanh2412@gmail.com</a>. We read every message.</p>
+		<div class="callout"><p>Sleeve Premium is an optional subscription or one-time purchase. Manage or cancel a subscription in your iPhone's Settings › your name › Subscriptions; restore a purchase in Sleeve › Profile.</p></div>
+	</section>
+</main>
+
+<footer>
+	<span>© 2026 Thanh Tran</span>
+	<span><a href="privacy.html">Privacy Policy</a></span>
+</footer>
+</div>
+</body>
+</html>
