@@ -88,11 +88,11 @@ const env = params.get("env") === "development" ? "development" : "production";
 const CLOUDKIT_API_TOKEN = CLOUDKIT_API_TOKENS[env];
 const vi = (navigator.language || "").toLowerCase().startsWith("vi");
 const t = vi ? {
-	eyebrow: "Album được chia sẻ", open: "Mở trong Sleeve", get: "Tải Sleeve cho iPhone",
+	eyebrow: "Album được chia sẻ", by: n => `Chia sẻ bởi ${n}`, open: "Mở trong Sleeve", get: "Tải Sleeve cho iPhone",
 	songs: n => `${n} bài hát`, missing: "Album này không còn được chia sẻ.",
 	more: n => `và ${n} bài nữa trong Sleeve`, title: "Album được chia sẻ · Sleeve",
 } : {
-	eyebrow: "A shared album", open: "Open in Sleeve", get: "Get Sleeve for iPhone",
+	eyebrow: "A shared album", by: n => `Shared by ${n}`, open: "Open in Sleeve", get: "Get Sleeve for iPhone",
 	songs: n => `${n} song${n === 1 ? "" : "s"}`, missing: "This album is no longer shared.",
 	more: n => `and ${n} more in Sleeve`, title: "A shared album · Sleeve",
 };
@@ -126,6 +126,7 @@ async function load() {
 
 	document.title = `${name} · Sleeve`;
 	document.getElementById("name").textContent = name;
+	if (f.sharedBy?.value) document.getElementById("eyebrow").textContent = t.by(f.sharedBy.value);
 	document.getElementById("count").textContent = t.songs(tracks.length);
 	if (cover) document.getElementById("art").style.backgroundImage = `url("${cover.replace(/"/g, "%22")}")`;
 
