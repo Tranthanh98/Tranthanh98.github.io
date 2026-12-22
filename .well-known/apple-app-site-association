@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HNJ5KZ2LMD.com.thanhtran.sleeve"],
+        "components": [
+          { "/": "/sleeve/album/*", "comment": "A shared Sleeve album" },
+          { "/": "/sleeve/album", "comment": "A shared Sleeve album" }
+        ]
+      }
+    ]
+  }
+}

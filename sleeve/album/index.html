@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A shared album · Sleeve</title>
+<meta name="description" content="Someone shared an album with you on Sleeve, a music player for iPhone.">
+<meta name="theme-color" content="#1a110d">
+<meta property="og:title" content="An album on Sleeve">
+<meta property="og:description" content="Open it in Sleeve to listen and save it to your albums.">
+<meta property="og:image" content="https://tranthanh98.github.io/sleeve/assets/hero.jpg">
+<link rel="icon" type="image/svg+xml" href="../app-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+	--bg: #160e0b; --card: #2a1c15; --line: rgba(255, 241, 230, 0.09);
+	--text: #fff1e6; --muted: #b9a497; --accent: #e08a6b; --accent2: #f2b48f;
+	--display: "Anton", "SF Pro Display Condensed", Impact, sans-serif;
+	--sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+body::after { content: ""; position: fixed; inset: -20% -10% auto; height: 700px; z-index: -1; pointer-events: none;
+	background: radial-gradient(closest-side, var(--glow, rgba(224, 138, 107, 0.3)), transparent); }
+main { max-width: 560px; margin: 0 auto; padding: 28px 22px 60px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: inherit; }
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+.head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 36px; }
+.cover { position: relative; width: 220px; height: 220px; }
+.cover .art { position: absolute; inset: 0; border-radius: 10px; background: var(--card) center / cover no-repeat; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); z-index: 1; }
+.cover .disc { position: absolute; top: 6%; left: 18%; width: 88%; height: 88%; border-radius: 50%;
+	background: repeating-radial-gradient(circle, #121010 0 3px, #1b1817 3px 5px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); transition: left .8s cubic-bezier(.2, .7, .2, 1); }
+.loaded .cover .disc { left: 32%; }
+.eyebrow { margin-top: 30px; color: var(--accent2); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { font: 400 clamp(40px, 11vw, 64px)/0.95 var(--display); text-transform: uppercase; margin: 10px 0 6px; overflow-wrap: anywhere; }
+.count { color: var(--muted); margin: 0; }
+.cta { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; margin-top: 26px; }
+.btn { display: flex; justify-content: center; align-items: center; padding: 15px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; color: inherit; }
+.btn.solid { background: linear-gradient(135deg, #f0a07f, #d9774f); color: #1a0f0a; box-shadow: 0 12px 30px rgba(224, 138, 107, 0.3); }
+.btn.ghost { border: 1px solid var(--line); background: rgba(255, 241, 230, 0.04); }
+ol { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--line); }
+li { display: flex; align-items: center; gap: 14px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+li img, li .ph { width: 46px; height: 46px; border-radius: 6px; object-fit: cover; background: var(--card); flex: none; }
+li .t { min-width: 0; }
+li b, li span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+li b { font-weight: 600; }
+li span { color: var(--muted); font-size: 14px; }
+.note { color: var(--muted); text-align: center; font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+	<a class="brand" href="../"><img src="../apple-touch-icon.png" alt="">Sleeve</a>
+	<section class="head">
+		<div class="cover"><div class="disc"></div><div class="art" id="art"></div></div>
+		<div class="eyebrow" id="eyebrow">A shared album</div>
+		<h1 id="name">Sleeve</h1>
+		<p class="count" id="count"></p>
+		<div class="cta">
+			<a class="btn solid" id="open" href="#">Open in Sleeve</a>
+			<a class="btn ghost" id="get" href="../">Get Sleeve for iPhone</a>
+		</div>
+	</section>
+	<ol id="tracks"></ol>
+	<p class="note" id="note"></p>
+</main>
+<script>
+// A shared Sleeve album (AlbumSharing.swift in the app): the record `SharedAlbum/<id>` in Sleeve's
+// public iCloud database, read through CloudKit Web Services. With Sleeve installed this link opens
+// the app instead (.well-known/apple-app-site-association); this page is for everyone else.
+//
+// CLOUDKIT_API_TOKEN: an API token of the container (CloudKit Console › iCloud.com.thanhtran.sleeve ›
+// Tokens & Keys), with this site as an allowed origin. It only reads public records. Empty: the page
+// shows no album, just the buttons. `&env=development` reads the development database.
+const CLOUDKIT_API_TOKEN = "";
+const CONTAINER = "iCloud.com.thanhtran.sleeve";
+
+const params = new URLSearchParams(location.search);
+const id = (params.get("id") || "").replace(/[^A-Za-z0-9]/g, "");
+const env = params.get("env") === "development" ? "development" : "production";
+const vi = (navigator.language || "").toLowerCase().startsWith("vi");
+const t = vi ? {
+	eyebrow: "Album được chia sẻ", open: "Mở trong Sleeve", get: "Tải Sleeve cho iPhone",
+	songs: n => `${n} bài hát`, missing: "Album này không còn được chia sẻ.",
+	more: n => `và ${n} bài nữa trong Sleeve`, title: "Album được chia sẻ · Sleeve",
+} : {
+	eyebrow: "A shared album", open: "Open in Sleeve", get: "Get Sleeve for iPhone",
+	songs: n => `${n} song${n === 1 ? "" : "s"}`, missing: "This album is no longer shared.",
+	more: n => `and ${n} more in Sleeve`, title: "A shared album · Sleeve",
+};
+if (vi) { document.documentElement.lang = "vi"; document.getElementById("get").href = "../vi/"; }
+document.title = t.title;
+document.getElementById("eyebrow").textContent = t.eyebrow;
+document.getElementById("open").textContent = t.open;
+document.getElementById("get").textContent = t.get;
+document.getElementById("open").href = `sleeve://album?id=${encodeURIComponent(id)}`;
+
+const shown = 50;
+
+async function load() {
+	if (!id || !CLOUDKIT_API_TOKEN) return;
+	const url = `https://api.apple-cloudkit.com/database/1/${CONTAINER}/${env}/public/records/lookup?ckAPIToken=${encodeURIComponent(CLOUDKIT_API_TOKEN)}`;
+	const response = await fetch(url, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ records: [{ recordName: id }] }),
+	});
+	const record = (await response.json()).records?.[0];
+	if (!record || record.serverErrorCode) {
+		document.getElementById("note").textContent = t.missing;
+		return;
+	}
+	const f = record.fields || {};
+	const name = f.name?.value || "Sleeve";
+	let tracks = [];
+	try { tracks = JSON.parse(f.tracks?.value || "[]"); } catch {}
+	const cover = f.cover?.value?.downloadURL?.replace("${f}", "cover.jpg") || f.coverURL?.value || tracks.find(x => x.artworkURL)?.artworkURL;
+
+	document.title = `${name} · Sleeve`;
+	document.getElementById("name").textContent = name;
+	document.getElementById("count").textContent = t.songs(tracks.length);
+	if (cover) document.getElementById("art").style.backgroundImage = `url("${cover.replace(/"/g, "%22")}")`;
+
+	const list = document.getElementById("tracks");
+	for (const track of tracks.slice(0, shown)) {
+		const li = document.createElement("li");
+		const art = document.createElement(track.artworkURL ? "img" : "div");
+		if (track.artworkURL) { art.src = track.artworkURL; art.alt = ""; art.loading = "lazy"; } else { art.className = "ph"; }
+		const text = document.createElement("div");
+		text.className = "t";
+		const title = document.createElement("b");
+		title.textContent = track.title || "";
+		const artist = document.createElement("span");
+		artist.textContent = track.artist || "";
+		text.append(title, artist);
+		li.append(art, text);
+		list.append(li);
+	}
+	if (tracks.length > shown) document.getElementById("note").textContent = t.more(tracks.length - shown);
+}
+
+load().catch(() => {}).finally(() => document.body.classList.add("loaded"));
+</script>
+</body>
+</html>
