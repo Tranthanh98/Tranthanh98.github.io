@@ -73,15 +73,19 @@ li span { color: var(--muted); font-size: 14px; }
 // public iCloud database, read through CloudKit Web Services. With Sleeve installed this link opens
 // the app instead (.well-known/apple-app-site-association); this page is for everyone else.
 //
-// CLOUDKIT_API_TOKEN: an API token of the container (CloudKit Console › iCloud.com.thanhtran.sleeve ›
-// Tokens & Keys), with this site as an allowed origin. It only reads public records. Empty: the page
-// shows no album, just the buttons. `&env=development` reads the development database.
-const CLOUDKIT_API_TOKEN = "";
+// API tokens of the container, one per environment (CloudKit Console › iCloud.com.thanhtran.sleeve ›
+// Tokens & Keys › "Shared album web page"), each allowing only this site as origin. They only read
+// public records. `&env=development` reads the development database.
+const CLOUDKIT_API_TOKENS = {
+	production: "8df1f8ced9d82e3f448b46ca15f0c15f2975a31186d50c5aa94042f62ed30df6",
+	development: "64173a01a884f7d6a28a9a6e431b191b8de0db59c0bb3d8862a3367c9635396f",
+};
 const CONTAINER = "iCloud.com.thanhtran.sleeve";
 
 const params = new URLSearchParams(location.search);
 const id = (params.get("id") || "").replace(/[^A-Za-z0-9]/g, "");
 const env = params.get("env") === "development" ? "development" : "production";
+const CLOUDKIT_API_TOKEN = CLOUDKIT_API_TOKENS[env];
 const vi = (navigator.language || "").toLowerCase().startsWith("vi");
 const t = vi ? {
 	eyebrow: "Album được chia sẻ", open: "Mở trong Sleeve", get: "Tải Sleeve cho iPhone",
