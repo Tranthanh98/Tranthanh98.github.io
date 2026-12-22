@@ -143,9 +143,8 @@ footer small { display: block; margin-top: 48px; font-size: 14px; color: var(--m
 .feature h3, .app h3 { font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.02em; }
 .title { padding-bottom: 0; }
 .title + .feature { padding-top: clamp(28px, 3vw, 44px); }
-.study { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 80px); }
+.study { grid-template-columns: minmax(0, 1fr); margin-top: clamp(48px, 6vw, 80px); }
 .study h3 { margin-top: 20px; }
-.study ul { margin-top: 8px; padding: 0; list-style: none; color: var(--soft); }
 @media (max-width: 760px) {
   .facts.key, .jobs > li, .study { grid-template-columns: minmax(0, 1fr); }
   .intro .links { gap: 12px 18px; }
@@ -163,3 +162,12 @@ footer small { display: block; margin-top: 48px; font-size: 14px; color: var(--m
   .year li:last-child { padding-bottom: 0; }
   .year li::before { top: 5px; left: -9px; }
 }
+
+.lead { margin-top: 14px; color: var(--soft); }
+.certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding: 0; list-style: none; }
+.certs a { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; height: 100%; padding: 24px; border-radius: 12px;
+  background: var(--lake); color: var(--foam); text-decoration: none; }
+.certs span { font-size: 15px; font-weight: 600; color: #ff9a70; }
+.certs a:hover span { text-decoration: underline; }
+@media (max-width: 900px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .certs { grid-template-columns: minmax(0, 1fr); } .certs a { gap: 12px; padding: 20px; } }
