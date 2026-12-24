@@ -150,19 +150,6 @@ footer small { display: block; margin-top: 48px; font-size: 14px; color: var(--m
   .intro .links { gap: 12px 18px; }
 }
 
-.title > p { margin-top: 14px; color: var(--soft); }
-.year { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 36px 0 0; padding: 0; list-style: none; }
-.year li { position: relative; padding: 22px 24px 0 0; border-top: 3px solid var(--signal); font-size: 15px; line-height: 1.5; color: var(--soft); }
-.year li::before { content: ""; position: absolute; top: -9px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--signal); }
-.year b { display: block; font-size: 18px; color: var(--ink); }
-.title + .feature { padding-top: clamp(40px, 5vw, 72px); }
-@media (max-width: 900px) {
-  .year { grid-template-columns: minmax(0, 1fr); margin-left: 7px; }
-  .year li { padding: 0 0 24px 26px; border-top: 0; border-left: 3px solid var(--signal); }
-  .year li:last-child { padding-bottom: 0; }
-  .year li::before { top: 5px; left: -9px; }
-}
-
 .lead { margin-top: 14px; color: var(--soft); }
 .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding: 0; list-style: none; }
 .certs a { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; height: 100%; padding: 24px; border-radius: 12px;
