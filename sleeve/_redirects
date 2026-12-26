@@ -1,0 +1,3 @@
+# Cloudflare Pages, sleeve.bythanh.dev only (GitHub Pages ignores this file).
+# Shared albums stay on github.io: the app's universal links and the CloudKit tokens only allow that site.
+/album/* https://tranthanh98.github.io/sleeve/album/:splat 302

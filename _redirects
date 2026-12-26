@@ -1,0 +1,3 @@
+# Cloudflare Pages, bythanh.dev only (GitHub Pages ignores this file). The apps have their own subdomains.
+/sleeve/* https://sleeve.bythanh.dev/:splat 301
+/dropwise/* https://dropwise.bythanh.dev/:splat 301
