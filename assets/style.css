@@ -80,6 +80,15 @@ h1 { font-size: clamp(52px, 8vw, 116px); line-height: 1; letter-spacing: -.045em
 .sleeve { background: #43261d; color: #fbeae1; }
 .dropwise { background: #f0eee6; color: #1d1c19; }
 .app.dropwise > img { box-shadow: none; border-radius: 0; height: auto; max-height: 460px; mix-blend-mode: multiply; }
+/* The game has a wide picture, so its panel takes the whole row and the picture bleeds off the edges */
+.dalat { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); min-height: 460px; padding-right: 0; background: #a5e5e1; color: #17302f; }
+.app.dalat > div { align-self: center; }
+.app.dalat > img { align-self: stretch; max-width: none; height: calc(100% + clamp(40px, 5vw, 72px)); margin-top: calc(-1 * clamp(40px, 5vw, 72px));
+  object-position: 50% 60%; border-radius: 0; box-shadow: none; }
+@media (max-width: 760px) {
+  .app.dalat { grid-template-columns: minmax(0, 1fr); padding-right: var(--gutter); }
+  .app.dalat > img { width: calc(100% + 2 * var(--gutter)); height: auto; margin: 0 calc(-1 * var(--gutter)); }
+}
 
 .packages { margin: 36px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .packages a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 96px; gap: 4px 32px; align-items: baseline;
