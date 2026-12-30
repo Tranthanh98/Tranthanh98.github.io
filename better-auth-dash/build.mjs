@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SITE_ORIGIN = "https://better-auth-dash.bythanh.dev";
+const SITE_ORIGIN = "https://better-auth-admin.bythanh.dev";
 const REPO_URL = "https://github.com/Tranthanh98/better-auth-dashboard";
 const DEFAULT_DOCS_SRC = path.resolve(__dirname, "../../better-auth-dashboard/docs");
 const docsSrcDir = path.resolve(process.argv[2] || process.env.DOCS_SRC || DEFAULT_DOCS_SRC);
@@ -166,6 +166,8 @@ function renderFooter(rootRel) {
         <a href="${REPO_URL}/blob/master/ROADMAP.md">Roadmap</a>
         <a href="${REPO_URL}/blob/master/CONTRIBUTING.md">Contributing</a>
         <a href="${REPO_URL}/blob/master/LICENSE">License</a>
+        <a href="https://github.com/sponsors/Tranthanh98">GitHub Sponsors</a>
+        <a href="https://ko-fi.com/thanhtran2412">Ko-fi</a>
       </div>
       <div class="footer-meta">
         <a href="https://bythanh.dev/">More about Thanh Tran</a>
