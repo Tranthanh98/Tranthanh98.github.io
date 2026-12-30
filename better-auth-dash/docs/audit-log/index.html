@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit log: Better Auth Admin</title>
+<meta name="description" content="Opt-in audit log for admin actions and user account events in your own database.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Audit log: Better Auth Admin">
+<meta property="og:description" content="Opt-in audit log for admin actions and user account events in your own database.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/docs/audit-log/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/docs/audit-log/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../../">Overview</a>
+      <a href="../../install/">Install</a>
+      <a href="../../features/">Features</a>
+      <a href="../../customize/">Customize</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="docs-layout">
+    <nav class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-title">Documentation</div>
+      <ul>
+        <li><a href="../">Overview</a></li>
+        <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../access/">Access and security</a></li>
+        <li><a href="../audit-log/" aria-current="page">Audit log</a></li>
+        <li><a href="../analytics/">Analytics</a></li>
+        <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../questions/">Questions</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="docs-main">
+      <article class="docs-article">
+<h1 id="audit-log">Audit log</h1>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminDashboard</span>({ auditLog: <span class="syn-kw">true</span> });</code></pre></div>
+<p>This adds one table, <code>adminAuditLog</code>. Create it before you deploy:</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">bash</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2">npx auth@latest migrate    <span class="syn-cm"># built-in database adapter</span>
+npx auth@latest generate   <span class="syn-cm"># Drizzle and Prisma: then run your own migration</span></code></pre></div>
+<p>Every change that a dashboard admin makes through the admin plugin or this dashboard is recorded: who, what, to whom, when, from which IP address, and whether it worked. Admins see it on the Audit Log page and on each user and organization, and can export it as CSV.</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-3">Copy</button></div><pre><code id="code-3"><span class="syn-fn">adminDashboard</span>({
+  auditLog: {
+    retentionDays: <span class="syn-num">365</span>,
+    viewerRoles: [<span class="syn-str">&quot;admin&quot;</span>, <span class="syn-str">&quot;auditor&quot;</span>],
+  },
+});</code></pre></div>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Turn the log on or off, for example per environment.</td></tr><tr><td><code>ignoreErrors</code></td><td><code>true</code></td><td>If an entry cannot be written, log an error on the server and let the action continue. Set to <code>false</code> to reject the action instead.</td></tr><tr><td><code>retentionDays</code></td><td>none</td><td>Hide older entries and delete them over time. By default, entries are kept forever.</td></tr><tr><td><code>viewerRoles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Roles that can read and export the log. They also need dashboard access.</td></tr><tr><td><code>accountEvents</code></td><td><code>false</code></td><td>Also record <a href="#account-events">account events</a>.</td></tr></tbody></table></div>
+<p>Good to know:</p>
+<ul><li>Passwords, session tokens and the values of changed profile fields are never stored.</li><li>Entries contain email addresses, IP addresses and ban reasons, and stay after a user is deleted. Set <code>retentionDays</code> if your privacy rules require it.</li><li>The IP address comes from the headers of your proxy, as in the rest of Better Auth. If it is missing, check <a href="https://better-auth.com/docs/reference/options"><code>advanced.ipAddress</code></a>.</li><li>Not recorded: what an admin does in your app while impersonating a user, except for account events, and server code that calls <code>auth.api</code> without a session.</li><li>Anyone with direct access to your database can change entries.</li></ul>
+<h2 id="account-events">Account events</h2>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-4">Copy</button></div><pre><code id="code-4"><span class="syn-fn">adminDashboard</span>({ auditLog: { accountEvents: <span class="syn-kw">true</span> } });</code></pre></div>
+<p>This also records what happens to every user's account:</p>
+<ul><li>sign-ups, completed sign-ins and failed sign-ins</li><li>password changes and resets, email changes, and deleted accounts</li><li>linked sign-in methods, two-factor authentication and passkeys</li></ul>
+<p>Admins see the events on the Audit Log page and in the history of each user. The overview warns about accounts with at least 10 failed sign-ins in 24 hours.</p>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>successfulSignIns</code></td><td><code>true</code></td><td>Set to <code>false</code> to record only failed sign-ins, for apps with many users.</td></tr><tr><td><code>retentionDays</code></td><td><code>90</code></td><td>Hide older events and delete them over time. Admin actions follow <code>auditLog.retentionDays</code>.</td></tr></tbody></table></div>
+<p>Good to know:</p>
+<ul><li><strong>Privacy:</strong> the log then holds the email address, IP address, browser and sign-in times of all your users, also for up to <code>retentionDays</code> after they delete their account. Mention this in your privacy policy.</li><li>Failed sign-ins of one account within an hour share an entry, with the number of attempts and the latest IP address. All accounts that do not exist share one entry per hour, and what was typed is not stored. An attack cannot fill your database this way.</li><li>With two-factor authentication, a sign-in counts once the second step is done. Wrong codes count as failed sign-ins.</li><li>Failed sign-ins are recorded for passwords (email, username or phone number), email codes and two-factor codes. Failed attempts with social providers, magic links, phone codes, passkeys and other plugins are not recorded.</li><li>Recording never fails or changes a user's request, even with <code>ignoreErrors: false</code>. It adds one database write, which does not delay the response if you set up Better Auth's <a href="https://better-auth.com/docs/reference/options">background tasks</a>.</li></ul>
+      </article>
+
+      <div class="docs-meta">
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/edit/master/docs/audit-log.md">Edit this page on GitHub</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Documentation pages">
+        <a class="docs-pager-link" href="../access/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Access and security</span></a>
+        <a class="docs-pager-link is-next" href="../analytics/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Analytics</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul>
+        <li><a href="#account-events">Account events</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

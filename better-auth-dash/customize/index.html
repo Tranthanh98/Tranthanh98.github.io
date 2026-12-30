@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize: Better Auth Admin</title>
+<meta name="description" content="Preview accent colors, corner radius and light or dark mode for Better Auth Admin, and copy the theme plugin configuration.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Customize: Better Auth Admin">
+<meta property="og:description" content="Preview accent colors, corner radius and light or dark mode, and copy the theme config for Better Auth Admin.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/customize/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/customize/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../">Overview</a>
+      <a href="../install/">Install</a>
+      <a href="../features/">Features</a>
+      <a href="../customize/" aria-current="page">Customize</a>
+      <a href="../docs/">Docs</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Customize</h1>
+      <p>Set your title, logo, accent color, corner radius and default mode in one option; accent colors adjust automatically for contrast in light and dark mode.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="customizer" data-customizer>
+        <div class="preview-stage">
+          <div class="pv" data-pv data-pv-mode="light" aria-label="Live preview of the dashboard theme">
+            <div class="pv-header">
+              <div class="pv-header-top">
+                <span class="pv-brand">
+                  <span class="pv-logo" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+                  </span>
+                  <span>Acme Admin</span>
+                </span>
+                <span class="pv-cta">Create user</span>
+              </div>
+              <div class="pv-tabs" aria-hidden="true">
+                <span class="pv-tab is-active">Overview</span>
+                <span class="pv-tab">Users</span>
+                <span class="pv-tab">Organizations</span>
+                <span class="pv-tab">Audit log</span>
+              </div>
+            </div>
+
+            <div class="pv-body">
+              <div class="pv-figures">
+                <div class="pv-fig">
+                  <span class="pv-fig-label">Total users</span>
+                  <span class="pv-fig-val">3,006</span>
+                  <span class="pv-fig-delta">+416 in 30d</span>
+                </div>
+                <div class="pv-fig">
+                  <span class="pv-fig-label">New users</span>
+                  <span class="pv-fig-val">416</span>
+                  <span class="pv-fig-delta">+29%</span>
+                </div>
+                <div class="pv-fig">
+                  <span class="pv-fig-label">Organizations</span>
+                  <span class="pv-fig-val">65</span>
+                  <span class="pv-fig-delta">+26 in 30d</span>
+                </div>
+                <div class="pv-fig">
+                  <span class="pv-fig-label">Active sessions</span>
+                  <span class="pv-fig-val">1,290</span>
+                  <span class="pv-fig-note">Right now</span>
+                </div>
+              </div>
+
+              <div class="pv-grid">
+                <div class="pv-panel">
+                  <div class="pv-panel-head">
+                    <span>New users</span>
+                    <span class="pv-panel-aside">30 days</span>
+                  </div>
+                  <div class="pv-chart" aria-hidden="true">
+                    <span class="pv-bar" style="height: 52%"></span>
+                    <span class="pv-bar" style="height: 36%"></span>
+                    <span class="pv-bar" style="height: 44%"></span>
+                    <span class="pv-bar" style="height: 62%"></span>
+                    <span class="pv-bar" style="height: 30%"></span>
+                    <span class="pv-bar" style="height: 48%"></span>
+                    <span class="pv-bar" style="height: 70%"></span>
+                    <span class="pv-bar" style="height: 58%"></span>
+                    <span class="pv-bar" style="height: 40%"></span>
+                    <span class="pv-bar" style="height: 92%"></span>
+                    <span class="pv-bar" style="height: 68%"></span>
+                    <span class="pv-bar" style="height: 86%"></span>
+                  </div>
+                </div>
+
+                <div class="pv-panel">
+                  <div class="pv-panel-head">
+                    <span>Recent users</span>
+                    <span class="pv-panel-aside">3 shown</span>
+                  </div>
+                  <ul class="pv-users">
+                    <li>
+                      <span class="pv-avatar" aria-hidden="true">AA</span>
+                      <span class="pv-user-info">
+                        <span class="pv-user-name">Aisha Almeida</span>
+                        <span class="pv-user-email">aisha@example.com</span>
+                      </span>
+                      <span class="pv-user-role">admin</span>
+                    </li>
+                    <li>
+                      <span class="pv-avatar" aria-hidden="true">LI</span>
+                      <span class="pv-user-info">
+                        <span class="pv-user-name">Liam Ito</span>
+                        <span class="pv-user-email">liam@example.com</span>
+                      </span>
+                      <span class="pv-user-role">support</span>
+                    </li>
+                    <li>
+                      <span class="pv-avatar" aria-hidden="true">CG</span>
+                      <span class="pv-user-info">
+                        <span class="pv-user-name">Chloe Garcia</span>
+                        <span class="pv-user-email">chloe@example.com</span>
+                      </span>
+                      <span class="pv-user-role">user</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-controls">
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-label">accent</span>
+              <span class="control-value" data-color-readout>#2563eb</span>
+            </div>
+            <div class="swatch-row">
+              <button type="button" class="swatch-btn" data-swatch="#2563eb" aria-label="Blue (#2563eb)" aria-pressed="true"><span class="swatch-chip" style="background:#2563eb"></span></button>
+              <button type="button" class="swatch-btn" data-swatch="#7c3aed" aria-label="Violet (#7c3aed)" aria-pressed="false"><span class="swatch-chip" style="background:#7c3aed"></span></button>
+              <button type="button" class="swatch-btn" data-swatch="#0f766e" aria-label="Teal (#0f766e)" aria-pressed="false"><span class="swatch-chip" style="background:#0f766e"></span></button>
+              <button type="button" class="swatch-btn" data-swatch="#b45309" aria-label="Amber (#b45309)" aria-pressed="false"><span class="swatch-chip" style="background:#b45309"></span></button>
+              <button type="button" class="swatch-btn" data-swatch="#be123c" aria-label="Rose (#be123c)" aria-pressed="false"><span class="swatch-chip" style="background:#be123c"></span></button>
+              <button type="button" class="swatch-btn" data-swatch="#0369a1" aria-label="Sky (#0369a1)" aria-pressed="false"><span class="swatch-chip" style="background:#0369a1"></span></button>
+              <label class="color-input-wrap">
+                <input type="color" value="#2563eb" data-color-input aria-label="Custom accent hex color">
+                <span>Custom</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <label class="control-label" for="radius-range">radius</label>
+              <span class="control-value" data-radius-readout>0px</span>
+            </div>
+            <input id="radius-range" class="range-input" type="range" min="0" max="12" step="1" value="0" data-radius-input>
+            <div class="range-ticks" aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12</span></div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-label">defaultMode</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Default color mode">
+              <button type="button" data-mode-btn="light" aria-pressed="true">Light</button>
+              <button type="button" data-mode-btn="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+
+          <div class="preview-code-wrap">
+            <div class="code-panel-bar">
+              <span class="code-filename">auth.ts</span>
+              <button type="button" class="copy-btn" data-copy-target="theme-code-out">Copy</button>
+            </div>
+            <pre><code id="theme-code-out" data-theme-code>adminDashboard({
+  theme: {
+    defaultMode: "light",
+  },
+});</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:40px">
+        <h2>Theme options</h2>
+        <p>Pass these inside <code>adminDashboard({ theme: { ... } })</code>. See <a href="../docs/configuration/">full configuration documentation</a> for all plugin options.</p>
+      </div>
+
+      <div class="docs-table-wrap" style="margin-top:0">
+        <table class="data-table" style="min-width:520px">
+          <thead>
+            <tr>
+              <th scope="col" style="width:18%">Option</th>
+              <th scope="col" style="width:18%;background:var(--muted);border-right:1px solid var(--border);font-weight:500;color:var(--fg)">Default</th>
+              <th scope="col" style="background:var(--muted);font-weight:500;color:var(--fg)">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>accent</code></th>
+              <td style="border-right:1px solid var(--border)"><code>"#2563eb"</code></td>
+              <td>Hex color of charts, active menu items and focus outlines. If you set it, primary buttons use it too. It is made darker or lighter where it would be hard to see.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>logo</code></th>
+              <td style="border-right:1px solid var(--border)">none</td>
+              <td>Image next to the title and in the browser tab: a path in your app or an <code>https</code> URL.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>radius</code></th>
+              <td style="border-right:1px solid var(--border)"><code>0</code></td>
+              <td>Corner radius in pixels, from 0 to 12.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>defaultMode</code></th>
+              <td style="border-right:1px solid var(--border)"><code>"system"</code></td>
+              <td><code>"light"</code>, <code>"dark"</code> or <code>"system"</code>. Each admin can switch it.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+
+<script src="../site.js" defer></script>
+</body>
+</html>

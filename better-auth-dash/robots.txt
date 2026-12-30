@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://better-auth-dash.bythanh.dev/sitemap.xml

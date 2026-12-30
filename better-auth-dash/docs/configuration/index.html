@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration: Better Auth Admin</title>
+<meta name="description" content="Plugin options, theming and additionalFields configuration for Better Auth Admin.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Configuration: Better Auth Admin">
+<meta property="og:description" content="Plugin options, theming and additionalFields configuration for Better Auth Admin.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/docs/configuration/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/docs/configuration/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../../">Overview</a>
+      <a href="../../install/">Install</a>
+      <a href="../../features/">Features</a>
+      <a href="../../customize/">Customize</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="docs-layout">
+    <nav class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-title">Documentation</div>
+      <ul>
+        <li><a href="../">Overview</a></li>
+        <li><a href="../configuration/" aria-current="page">Configuration</a></li>
+        <li><a href="../access/">Access and security</a></li>
+        <li><a href="../audit-log/">Audit log</a></li>
+        <li><a href="../analytics/">Analytics</a></li>
+        <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../questions/">Questions</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="docs-main">
+      <article class="docs-article">
+<h1 id="configuration">Configuration</h1>
+<h2 id="options">Options</h2>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminDashboard</span>({
+  title: <span class="syn-str">&quot;Acme Admin&quot;</span>,
+  loginUrl: <span class="syn-str">&quot;/login&quot;</span>,
+  organizationManagerRoles: [<span class="syn-str">&quot;admin&quot;</span>],
+});</code></pre></div>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>&quot;Better Auth Admin&quot;</code></td><td>Name shown in the dashboard.</td></tr><tr><td><code>theme</code></td><td>none</td><td>Logo, colors and shape. See <a href="#theme">Theme</a>.</td></tr><tr><td><code>loginUrl</code></td><td>none</td><td>Your login page. Visitors without a session go there with a <code>callbackURL</code> query parameter. By default, the dashboard shows an email and password form.</td></tr><tr><td><code>organizationManagerRoles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Roles that can change any organization. Other dashboard admins can only view them.</td></tr><tr><td><code>firstAdminSetup</code></td><td><code>true</code></td><td>While there is no admin, a signed-in user can become the first one with a code from the server's log.</td></tr><tr><td><code>protectHigherRoles</code></td><td><code>true</code></td><td>Admins cannot act on users who can do more than they can. See <a href="../access/#limited-roles">Limited roles</a>.</td></tr><tr><td><code>auditLog</code></td><td><code>false</code></td><td>Records what admins do, and optionally sign-ins and other account events. See <a href="../audit-log/">Audit log</a>.</td></tr><tr><td><code>analytics</code></td><td><code>false</code></td><td>Counts sign-ins, active users and countries. See <a href="../analytics/">Analytics</a>.</td></tr><tr><td><code>editableFields</code></td><td>none</td><td>Additional fields with <code>input: false</code> that admins may change. See <a href="#additional-fields">Additional fields</a>.</td></tr></tbody></table></div>
+<p>Set <code>loginUrl</code> if your admins use social login, passkeys or two-factor authentication. The built-in form only supports email and password.</p>
+<h2 id="theme">Theme</h2>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-fn">adminDashboard</span>({
+  title: <span class="syn-str">&quot;Acme Admin&quot;</span>,
+  theme: {
+    accent: <span class="syn-str">&quot;#7c3aed&quot;</span>,
+    logo: <span class="syn-str">&quot;/logo.svg&quot;</span>,
+    radius: <span class="syn-num">8</span>,
+    defaultMode: <span class="syn-str">&quot;system&quot;</span>,
+  },
+});</code></pre></div>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>accent</code></td><td><code>&quot;#2563eb&quot;</code></td><td>Hex color of charts, active menu items and focus outlines. If you set it, primary buttons use it too. It is made darker or lighter where it would be hard to see.</td></tr><tr><td><code>logo</code></td><td>none</td><td>Image next to the title and in the browser tab: a path in your app or an <code>https</code> URL.</td></tr><tr><td><code>radius</code></td><td><code>0</code></td><td>Corner radius in pixels, from 0 to 12.</td></tr><tr><td><code>defaultMode</code></td><td><code>&quot;system&quot;</code></td><td><code>&quot;light&quot;</code>, <code>&quot;dark&quot;</code> or <code>&quot;system&quot;</code>. Each admin can switch it.</td></tr></tbody></table></div>
+<p>For deeper changes, fork the repository. The UI uses <a href="https://ui.shadcn.com">shadcn/ui</a> conventions, and all colors are CSS variables in <code>client/app/app.css</code>.</p>
+<h2 id="additional-fields">Additional fields</h2>
+<p>If your app defines <code>additionalFields</code> on users, organizations, members or teams, the dashboard shows them on the user, organization and team pages, on member rows and in the forms for new users, organizations and teams.</p>
+<p>Fields with <code>input: false</code> are read-only by default. To let admins change specific ones in the dashboard, list them in <code>editableFields</code>:</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-3">Copy</button></div><pre><code id="code-3"><span class="syn-fn">adminDashboard</span>({
+  editableFields: {
+    user: [<span class="syn-str">&quot;plan&quot;</span>, <span class="syn-str">&quot;credits&quot;</span>],
+    organization: [<span class="syn-str">&quot;seats&quot;</span>],
+    member: [<span class="syn-str">&quot;department&quot;</span>],
+    team: [<span class="syn-str">&quot;costCenter&quot;</span>],
+  },
+});</code></pre></div>
+<p>Good to know:</p>
+<ul><li><strong>Hidden fields:</strong> fields with <code>returned: false</code> are never sent to the browser, not even their names. Any field without <code>returned: false</code> is visible to every admin who can view that user or organization.</li><li><strong>Validation:</strong> types, required fields and <code>validator.input</code> (sync or async) are checked by the server before saving. Changes are recorded in the audit log with the field names only, never the values.</li><li><strong>Not a permission boundary:</strong> <code>editableFields</code> prevents mistakes in the dashboard, but an admin who can create or update users can still send any field directly to Better Auth's <code>/admin/create-user</code> or <code>/admin/update-user</code> endpoints.</li><li><strong>Read-only types:</strong> fields with <code>bigint: true</code> or an unknown type are shown, but cannot be edited in the dashboard.</li><li><strong>Creating organizations:</strong> organizations cannot be created in the dashboard when the app has a required organization field without a default value that is a <code>date</code> or has <code>input: false</code>, because Better Auth's create endpoint does not accept it.</li></ul>
+      </article>
+
+      <div class="docs-meta">
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/edit/master/docs/configuration.md">Edit this page on GitHub</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Documentation pages">
+        <a class="docs-pager-link" href="../"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Overview</span></a>
+        <a class="docs-pager-link is-next" href="../access/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Access and security</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul>
+        <li><a href="#options">Options</a></li>
+        <li><a href="#theme">Theme</a></li>
+        <li><a href="#additional-fields">Additional fields</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

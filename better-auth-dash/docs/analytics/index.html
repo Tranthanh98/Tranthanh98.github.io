@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics: Better Auth Admin</title>
+<meta name="description" content="Opt-in sign-in counts, active users, cohort retention and country map configuration.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Analytics: Better Auth Admin">
+<meta property="og:description" content="Opt-in sign-in counts, active users, cohort retention and country map configuration.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/docs/analytics/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/docs/analytics/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../../">Overview</a>
+      <a href="../../install/">Install</a>
+      <a href="../../features/">Features</a>
+      <a href="../../customize/">Customize</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="docs-layout">
+    <nav class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-title">Documentation</div>
+      <ul>
+        <li><a href="../">Overview</a></li>
+        <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../access/">Access and security</a></li>
+        <li><a href="../audit-log/">Audit log</a></li>
+        <li><a href="../analytics/" aria-current="page">Analytics</a></li>
+        <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../questions/">Questions</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="docs-main">
+      <article class="docs-article">
+<h1 id="analytics">Analytics</h1>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminDashboard</span>({ analytics: <span class="syn-kw">true</span> });</code></pre></div>
+<p>This adds two small tables, <code>adminMetric</code> and <code>adminUserActivity</code>. Create them with the same commands as for the <a href="../audit-log/">audit log</a>. Figures are collected from then on: earlier days stay blank, and retention needs about three weeks.</p>
+<p>The world map needs to know where a country comes from. Choose one:</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-cm">// Cloudflare</span>
+<span class="syn-fn">adminDashboard</span>({ analytics: { countryHeader: <span class="syn-str">&quot;cf-ipcountry&quot;</span> } });
+
+<span class="syn-cm">// Vercel</span>
+<span class="syn-fn">adminDashboard</span>({ analytics: { countryHeader: <span class="syn-str">&quot;x-vercel-ip-country&quot;</span> } });
+
+<span class="syn-cm">// Your own server, with a GeoIP database of your choice</span>
+<span class="syn-fn">adminDashboard</span>({ analytics: { getCountry: (ip) =&gt; <span class="syn-fn">lookup</span>(ip) } });</code></pre></div>
+<p>Only set <code>countryHeader</code> if all traffic goes through that CDN. Otherwise visitors can send the header themselves.</p>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Turn collection on or off, for example per environment.</td></tr><tr><td><code>countryHeader</code></td><td>none</td><td>Request header with a two-letter country code.</td></tr><tr><td><code>getCountry</code></td><td>none</td><td>Function that returns the two-letter country code of an IP address. It can be async and is given up after 1 second.</td></tr></tbody></table></div>
+<p>Good to know:</p>
+<ul><li><strong>What is stored:</strong> daily and weekly totals and, for each user, the latest activity and country. IP addresses are not stored. This is personal data, so mention it in your privacy policy.</li><li><strong>What counts:</strong> every new session is a sign-in. A user is active when a session is created or refreshed, which Better Auth does at most once a day by default. &quot;Last seen&quot; can therefore be about a day old. Impersonation is not counted.</li><li><strong>Days and weeks</strong> are in UTC, and weeks start on Monday.</li><li><strong>A failure never blocks a sign-in.</strong> It is logged on the server.</li><li><strong>Deleted users</strong> are removed from the country figures if you delete them through Better Auth, but not if you delete them directly in the database.</li><li><strong>Borders</strong> come from <a href="https://www.naturalearthdata.com">Natural Earth</a> and are not a statement on any territory.</li></ul>
+      </article>
+
+      <div class="docs-meta">
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/edit/master/docs/analytics.md">Edit this page on GitHub</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Documentation pages">
+        <a class="docs-pager-link" href="../audit-log/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Audit log</span></a>
+        <a class="docs-pager-link is-next" href="../upgrade/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Upgrade from 0.1</span></a>
+      </nav>
+    </main>
+
+    <div class="docs-toc" aria-hidden="true"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

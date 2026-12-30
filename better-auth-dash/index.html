@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better Auth Admin: self-hosted admin dashboard for Better Auth</title>
+<meta name="description" content="The admin dashboard for Better Auth, inside your own app. Add one plugin to manage users, organizations and sessions. Self-hosted, open source, and no service to sign up for.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Better Auth Admin">
+<meta property="og:description" content="The admin dashboard for Better Auth, inside your own app. Self-hosted, open source, and no service to sign up for.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="./">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="install/">Install</a>
+      <a href="features/">Features</a>
+      <a href="customize/">Customize</a>
+      <a href="docs/">Docs</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1>The admin dashboard for Better&nbsp;Auth, <span class="hero-accent">inside your own app.</span></h1>
+          <p class="hero-lead">Add one plugin to manage users, organizations and sessions. Self-hosted, open source, and no service to sign up for.</p>
+        </div>
+
+        <div class="hero-controls">
+          <div class="cmd-box" data-tabs>
+            <div class="tab-bar" role="tablist" aria-label="Package manager">
+              <button type="button" class="tab-btn" role="tab" id="pm-npm" aria-selected="true" tabindex="0" data-cmd="npm install better-auth-admin">npm</button>
+              <button type="button" class="tab-btn" role="tab" id="pm-pnpm" aria-selected="false" tabindex="-1" data-cmd="pnpm add better-auth-admin">pnpm</button>
+              <button type="button" class="tab-btn" role="tab" id="pm-yarn" aria-selected="false" tabindex="-1" data-cmd="yarn add better-auth-admin">yarn</button>
+              <button type="button" class="tab-btn" role="tab" id="pm-bun" aria-selected="false" tabindex="-1" data-cmd="bun add better-auth-admin">bun</button>
+            </div>
+            <div class="cmd-row">
+              <code id="hero-install-cmd" data-cmd-output><span class="cmd-name">npm</span> install <span class="syn-str">better-auth-admin</span></code>
+              <button type="button" class="copy-btn" data-copy-target="hero-install-cmd">Copy</button>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="docs/">Read the docs</a>
+            <a class="btn" href="https://github.com/Tranthanh98/better-auth-dashboard">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-shot">
+        <img class="shot-light" src="images/overview-light.webp" width="2560" height="2600" alt="Better Auth Admin overview in light mode showing user totals, sign-up chart, attention items and users by country map">
+        <img class="shot-dark" src="images/overview-dark.webp" width="2560" height="2600" alt="Better Auth Admin overview in dark mode showing user totals, sign-up chart, attention items and users by country map">
+      </div>
+    </div>
+  </section>
+
+  <section class="overview-links-section" aria-label="Explore Better Auth Admin">
+    <div class="wrap">
+      <div class="overview-links">
+        <a class="overview-link" href="install/">
+          <span class="overview-link-title">Install</span>
+          <span class="overview-link-desc">Add one plugin to Better Auth, mount your framework once and create the first admin.</span>
+        </a>
+        <a class="overview-link" href="features/">
+          <span class="overview-link-title">Features</span>
+          <span class="overview-link-desc">Manage users, organizations, teams, sessions, audit logs, analytics and custom fields.</span>
+        </a>
+        <a class="overview-link" href="customize/">
+          <span class="overview-link-title">Customize</span>
+          <span class="overview-link-desc">Preview accent colors, corner radius and light or dark mode, and copy the theme config.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+
+<script src="site.js" defer></script>
+</body>
+</html>

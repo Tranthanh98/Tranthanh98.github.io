@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install: Better Auth Admin</title>
+<meta name="description" content="Requirements, installation, framework mounting for Next.js, Hono, Express and Cloudflare Workers, and creating the first admin in Better Auth Admin.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Install: Better Auth Admin">
+<meta property="og:description" content="Add one plugin to Better Auth and open /api/auth/dashboard, with no framework-specific dashboard code.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/install/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/install/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../">Overview</a>
+      <a href="../install/" aria-current="page">Install</a>
+      <a href="../features/">Features</a>
+      <a href="../customize/">Customize</a>
+      <a href="../docs/">Docs</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Install</h1>
+      <p>Add one plugin to Better Auth and open <code>/api/auth/dashboard</code>, with no framework-specific code for the dashboard itself.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="req-list" aria-label="Requirements">
+        <div class="req-item">
+          <span class="req-label">Better Auth</span>
+          <p class="req-value">Version 1.7 or later, with <code>admin()</code> <strong class="mark">required</strong> and <code>organization()</code> optional.</p>
+        </div>
+        <div class="req-item">
+          <span class="req-label">Database</span>
+          <p class="req-value">Tested on SQLite, PostgreSQL and MySQL. Uses your existing tables unless you opt in to <a href="../docs/audit-log/">Audit log</a> or <a href="../docs/analytics/">Analytics</a>.</p>
+        </div>
+        <div class="req-item">
+          <span class="req-label">Frameworks</span>
+          <p class="req-value">Tested in CI on Next.js, Hono, Express and Cloudflare Workers, or any runtime calling <code>auth.handler(request)</code>.</p>
+        </div>
+      </div>
+
+      <div class="install-grid">
+        <div class="install-steps">
+          <ol class="step-list">
+            <li class="step-item">
+              <div class="step-head">
+                <span class="step-num">01</span>
+                <h2>Install the package</h2>
+              </div>
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="code-filename">Terminal</span>
+                  <button type="button" class="copy-btn" data-copy-target="step1-code">Copy</button>
+                </div>
+                <pre><code id="step1-code"><span class="cmd-name">npm</span> install <span class="syn-str">better-auth-admin</span></code></pre>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <div class="step-head">
+                <span class="step-num">02</span>
+                <h2>Add the plugin to Better Auth</h2>
+              </div>
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="code-filename">auth.ts</span>
+                  <button type="button" class="copy-btn" data-copy-target="step2-code">Copy</button>
+                </div>
+                <pre><code id="step2-code"><span class="syn-kw">import</span> { betterAuth } <span class="syn-kw">from</span> <span class="syn-str">"better-auth"</span>;
+<span class="syn-kw">import</span> { admin, organization } <span class="syn-kw">from</span> <span class="syn-str">"better-auth/plugins"</span>;
+<span class="syn-kw">import</span> { adminDashboard } <span class="syn-kw">from</span> <span class="syn-str">"better-auth-admin/plugin"</span>;
+
+<span class="syn-kw">export const</span> auth = <span class="syn-fn">betterAuth</span>({
+  <span class="syn-cm">// ...your config</span>
+  plugins: [
+    <span class="syn-fn">admin</span>(), <span class="syn-cm">// required</span>
+    <span class="syn-fn">organization</span>(), <span class="syn-cm">// optional</span>
+    <span class="syn-fn">adminDashboard</span>(),
+  ],
+});</code></pre>
+              </div>
+            </li>
+
+            <li class="step-item">
+              <div class="step-head">
+                <span class="step-num">03</span>
+                <h2>Open <code>/api/auth/dashboard</code></h2>
+              </div>
+              <p>Start your app and sign in. If your admins sign in with social providers, passkeys or two-factor authentication, set <code>loginUrl</code> to your app's own login page. See <a href="../docs/configuration/">Configuration</a>.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="install-frameworks" data-tabs>
+          <div class="fw-header">
+            <h2>Mount Better Auth</h2>
+            <p>The dashboard itself needs no code per framework. Mount Better Auth as usual and <code>/api/auth/dashboard</code> works automatically.</p>
+          </div>
+          <div class="tab-bar" role="tablist" aria-label="Framework">
+            <button type="button" class="tab-btn" role="tab" id="fw-tab-next" aria-selected="true" aria-controls="fw-panel-next" tabindex="0">Next.js</button>
+            <button type="button" class="tab-btn" role="tab" id="fw-tab-hono" aria-selected="false" aria-controls="fw-panel-hono" tabindex="-1">Hono</button>
+            <button type="button" class="tab-btn" role="tab" id="fw-tab-express" aria-selected="false" aria-controls="fw-panel-express" tabindex="-1">Express</button>
+            <button type="button" class="tab-btn" role="tab" id="fw-tab-workers" aria-selected="false" aria-controls="fw-panel-workers" tabindex="-1">Cloudflare Workers</button>
+          </div>
+
+          <div class="fw-panel" role="tabpanel" id="fw-panel-next" aria-labelledby="fw-tab-next">
+            <div class="fw-panel-top">
+              <span class="code-filename">app/api/auth/[...all]/route.ts</span>
+              <button type="button" class="copy-btn" data-copy-target="fw-code-next">Copy</button>
+            </div>
+            <pre><code id="fw-code-next"><span class="syn-kw">import</span> { toNextJsHandler } <span class="syn-kw">from</span> <span class="syn-str">"better-auth/next-js"</span>;
+<span class="syn-kw">import</span> { auth } <span class="syn-kw">from</span> <span class="syn-str">"@/auth"</span>;
+
+<span class="syn-kw">export const</span> { GET, POST } = <span class="syn-fn">toNextJsHandler</span>(auth);</code></pre>
+          </div>
+
+          <div class="fw-panel" role="tabpanel" id="fw-panel-hono" aria-labelledby="fw-tab-hono" hidden>
+            <div class="fw-panel-top">
+              <span class="code-filename">server.ts</span>
+              <button type="button" class="copy-btn" data-copy-target="fw-code-hono">Copy</button>
+            </div>
+            <pre><code id="fw-code-hono"><span class="syn-kw">import</span> { serve } <span class="syn-kw">from</span> <span class="syn-str">"@hono/node-server"</span>;
+<span class="syn-kw">import</span> { Hono } <span class="syn-kw">from</span> <span class="syn-str">"hono"</span>;
+<span class="syn-kw">import</span> { auth } <span class="syn-kw">from</span> <span class="syn-str">"./auth"</span>;
+
+<span class="syn-kw">const</span> app = <span class="syn-kw">new</span> <span class="syn-fn">Hono</span>();
+app.<span class="syn-fn">on</span>([<span class="syn-str">"GET"</span>, <span class="syn-str">"POST"</span>], <span class="syn-str">"/api/auth/*"</span>, (c) =&gt; auth.<span class="syn-fn">handler</span>(c.req.raw));
+<span class="syn-fn">serve</span>({ fetch: app.fetch, port: <span class="syn-num">3000</span> });</code></pre>
+          </div>
+
+          <div class="fw-panel" role="tabpanel" id="fw-panel-express" aria-labelledby="fw-tab-express" hidden>
+            <div class="fw-panel-top">
+              <span class="code-filename">server.ts</span>
+              <button type="button" class="copy-btn" data-copy-target="fw-code-express">Copy</button>
+            </div>
+            <pre><code id="fw-code-express"><span class="syn-kw">import</span> { toNodeHandler } <span class="syn-kw">from</span> <span class="syn-str">"better-auth/node"</span>;
+<span class="syn-kw">import</span> express <span class="syn-kw">from</span> <span class="syn-str">"express"</span>;
+<span class="syn-kw">import</span> { auth } <span class="syn-kw">from</span> <span class="syn-str">"./auth"</span>;
+
+<span class="syn-kw">const</span> app = <span class="syn-fn">express</span>();
+app.<span class="syn-fn">all</span>(<span class="syn-str">"/api/auth/*splat"</span>, <span class="syn-fn">toNodeHandler</span>(auth));
+app.<span class="syn-fn">listen</span>(<span class="syn-num">3000</span>);</code></pre>
+          </div>
+
+          <div class="fw-panel" role="tabpanel" id="fw-panel-workers" aria-labelledby="fw-tab-workers" hidden>
+            <div class="fw-panel-top">
+              <span class="code-filename">src/index.ts</span>
+              <button type="button" class="copy-btn" data-copy-target="fw-code-workers">Copy</button>
+            </div>
+            <pre><code id="fw-code-workers"><span class="syn-cm">// wrangler.jsonc needs "compatibility_flags": ["nodejs_compat"]</span>
+<span class="syn-kw">import</span> { betterAuth } <span class="syn-kw">from</span> <span class="syn-str">"better-auth"</span>;
+<span class="syn-kw">import</span> { admin, organization } <span class="syn-kw">from</span> <span class="syn-str">"better-auth/plugins"</span>;
+<span class="syn-kw">import</span> { adminDashboard } <span class="syn-kw">from</span> <span class="syn-str">"better-auth-admin/plugin"</span>;
+<span class="syn-kw">import</span> pg <span class="syn-kw">from</span> <span class="syn-str">"pg"</span>;
+
+<span class="syn-kw">export default</span> {
+  <span class="syn-kw">async</span> <span class="syn-fn">fetch</span>(request, env, ctx) {
+    <span class="syn-kw">const</span> database = <span class="syn-kw">new</span> pg.<span class="syn-fn">Pool</span>({ connectionString: env.DATABASE_URL, max: <span class="syn-num">2</span> });
+    <span class="syn-kw">const</span> auth = <span class="syn-fn">betterAuth</span>({
+      database,
+      baseURL: env.BETTER_AUTH_URL,
+      secret: env.BETTER_AUTH_SECRET,
+      emailAndPassword: { enabled: <span class="syn-kw">true</span> },
+      plugins: [<span class="syn-fn">admin</span>(), <span class="syn-fn">organization</span>(), <span class="syn-fn">adminDashboard</span>()],
+    });
+    <span class="syn-kw">const</span> response = <span class="syn-kw">await</span> auth.<span class="syn-fn">handler</span>(request);
+    ctx.<span class="syn-fn">waitUntil</span>(database.<span class="syn-fn">end</span>());
+    <span class="syn-kw">return</span> response;
+  },
+};</code></pre>
+          </div>
+
+          <p class="fw-note">Using another framework that supports Better Auth? Forward requests for <code>/api/auth/*</code> to <code>auth.handler(request)</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="first-admin">
+    <div class="wrap">
+      <div class="first-admin-box">
+        <h2>Create the first admin</h2>
+        <ol>
+          <li>Sign up in your app, then open <code>/api/auth/dashboard</code> with that account.</li>
+          <li>Click <strong>Write a code to the server log</strong>.</li>
+          <li>Copy the 15-minute code from your terminal or host logs into the dashboard.</li>
+        </ol>
+        <p>Once your app has an admin, this setup screen disappears. For the SQL fallback and disabling first-admin setup, read <a href="../docs/access/#create-the-first-admin">Access and security</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+
+<script src="../site.js" defer></script>
+</body>
+</html>

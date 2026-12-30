@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access and security: Better Auth Admin</title>
+<meta name="description" content="First admin setup, limited dashboard roles, sign-in security and the security model.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Access and security: Better Auth Admin">
+<meta property="og:description" content="First admin setup, limited dashboard roles, sign-in security and the security model.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/docs/access/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/docs/access/">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../../">Overview</a>
+      <a href="../../install/">Install</a>
+      <a href="../../features/">Features</a>
+      <a href="../../customize/">Customize</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="docs-layout">
+    <nav class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-title">Documentation</div>
+      <ul>
+        <li><a href="../">Overview</a></li>
+        <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../access/" aria-current="page">Access and security</a></li>
+        <li><a href="../audit-log/">Audit log</a></li>
+        <li><a href="../analytics/">Analytics</a></li>
+        <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../questions/">Questions</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="docs-main">
+      <article class="docs-article">
+<h1 id="access-and-security">Access and security</h1>
+<h2 id="create-the-first-admin">Create the first admin</h2>
+<ol><li>Sign up in your app, then open the dashboard with that account.</li><li>Click <strong>Write a code to the server log</strong>.</li><li>Copy the code from your terminal or your host's logs into the dashboard.</li></ol>
+<p>Only someone who can read your server's log can do this. The code works for 15 minutes and only for the account that asked for it. Once the app has an admin, this page is gone. <code>firstAdminSetup: false</code> turns it off.</p>
+<p>No code in the log? Better Auth's logger may be off or set to <code>error</code>. Set the role in your database instead:</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">sql</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-kw">UPDATE</span> &quot;user&quot; <span class="syn-kw">SET</span> role = <span class="syn-str">'admin'</span> <span class="syn-kw">WHERE</span> email = <span class="syn-str">'you@example.com'</span>;</code></pre></div>
+<h2 id="limited-roles">Limited roles</h2>
+<p>Give your support team the dashboard without the power to delete users or set passwords. Define the role once, in the admin plugin. The dashboard only shows what the role allows, and the server checks every action.</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-kw">import</span> { createAccessControl } <span class="syn-kw">from</span> <span class="syn-str">&quot;better-auth/plugins/access&quot;</span>;
+<span class="syn-kw">import</span> { adminAc, defaultStatements, userAc } <span class="syn-kw">from</span> <span class="syn-str">&quot;better-auth/plugins/admin/access&quot;</span>;
+
+<span class="syn-kw">const</span> ac = <span class="syn-fn">createAccessControl</span>(defaultStatements);
+
+<span class="syn-fn">admin</span>({
+  ac,
+  roles: {
+    admin: adminAc,
+    user: userAc,
+    support: ac.<span class="syn-fn">newRole</span>({
+      user: [<span class="syn-str">&quot;list&quot;</span>, <span class="syn-str">&quot;get&quot;</span>, <span class="syn-str">&quot;ban&quot;</span>],
+      session: [<span class="syn-str">&quot;list&quot;</span>, <span class="syn-str">&quot;revoke&quot;</span>],
+    }),
+  },
+  adminRoles: [<span class="syn-str">&quot;admin&quot;</span>, <span class="syn-str">&quot;support&quot;</span>], <span class="syn-cm">// who can open the dashboard</span>
+});</code></pre></div>
+<div class="docs-table-wrap"><table><thead><tr><th>Permission</th><th>Allows</th></tr></thead><tbody><tr><td><code>user: list</code></td><td>Overview, user list, CSV export of users, user pages, and the names and emails of organization members and invitations. Every dashboard role needs it</td></tr><tr><td><code>user: create</code>, <code>update</code>, <code>ban</code>, <code>delete</code>, <code>impersonate</code>, <code>set-password</code></td><td>The button of the same name. <code>ban</code> includes unbanning; bulk actions use the same permissions</td></tr><tr><td><code>user: set-role</code>, <code>set-email</code></td><td>Those fields when editing a user. <code>set-email</code> also needs <code>update</code></td></tr><tr><td><code>session: list</code>, <code>revoke</code></td><td>See sessions, and sign users out</td></tr></tbody></table></div>
+<p>By itself, Better Auth checks what an admin may do, but mostly not to whom: a role with <code>set-password</code> could set the password of a full admin and sign in as them. This plugin therefore adds a rule, also for requests that go straight to the admin plugin:</p>
+<ul><li>Admins cannot act on a user who has a permission that they lack, or see that user's sessions.</li><li>Admins cannot assign a role with a permission that they lack, not even to themselves.</li></ul>
+<p>Admins with equal permissions can manage each other. Users in <code>adminUserIds</code> rank above every role. Permissions that you add to your own access control count too, except those that every new user has. The rule does not cover server code that calls <code>auth.api</code> without a session, or your own endpoints. <code>protectHigherRoles: false</code> turns it off.</p>
+<h2 id="sign-in-security">Sign-in security</h2>
+<p>If your app uses the <code>twoFactor()</code> or <code>passkey()</code> plugin of Better Auth, the user page shows whether two-factor authentication is on and lists the user's passkeys. There is nothing to configure. Admins can:</p>
+<ul><li><strong>Turn off two-factor authentication</strong> for a user who lost their phone. This deletes the secret and the backup codes. Make sure that the request really comes from the user.</li><li><strong>Unlock</strong> a user who entered too many wrong codes.</li><li><strong>Delete a passkey</strong>, for example of a lost device.</li></ul>
+<p>Good to know:</p>
+<ul><li>These actions need the <code>set-password</code> permission for users, because they are equally powerful. Roles without it only see the status.</li><li>Admins cannot use them on their own account. They change it in your app, which asks for their password.</li><li>The user is not told. Send them an email if your policy requires it.</li><li>Turning off two-factor authentication also forgets the user's trusted devices. This is not possible if your app keeps verification values only in secondary storage or stores them hashed. If the user turns it on again, devices that they trusted before then skip the second step until that trust ends, after 30 days by default.</li></ul>
+<h2 id="security-model">Security model</h2>
+<ul><li>Access follows the admin plugin: users with a role in <code>adminRoles</code>, or listed in <code>adminUserIds</code>.</li><li>While the app has no admin, anyone who can read the server's log can become the first one. See <a href="#create-the-first-admin">Create the first admin</a>. Banned admins count, and <code>adminUserIds</code> turns it off.</li><li>The server checks the user's current role in the database on every dashboard request. Removing a role takes effect immediately.</li><li>The user list also needs the <code>user: [&quot;list&quot;]</code> permission from the admin plugin. Without it, organization pages show members by ID and hide invited emails.</li><li>Admins cannot act on users who can do more than they can. See <a href="#limited-roles">Limited roles</a>.</li><li>Organization changes need a role in <code>organizationManagerRoles</code>, or an ID in <code>adminUserIds</code>.</li><li>Your <code>organizationHooks</code> and organization limits still apply. If the admin is not a member, hooks that expect a <code>member</code> receive a temporary one with the owner role.</li><li>The overview, including analytics, also needs the <code>user: [&quot;list&quot;]</code> permission.</li><li>The last owner of an organization cannot be removed or demoted.</li><li>The page is public, but contains no user data. It cannot be embedded in a frame and only runs its own scripts.</li></ul>
+      </article>
+
+      <div class="docs-meta">
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/edit/master/docs/access.md">Edit this page on GitHub</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Documentation pages">
+        <a class="docs-pager-link" href="../configuration/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Configuration</span></a>
+        <a class="docs-pager-link is-next" href="../audit-log/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Audit log</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul>
+        <li><a href="#create-the-first-admin">Create the first admin</a></li>
+        <li><a href="#limited-roles">Limited roles</a></li>
+        <li><a href="#sign-in-security">Sign-in security</a></li>
+        <li><a href="#security-model">Security model</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

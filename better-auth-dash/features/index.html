@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features: Better Auth Admin</title>
+<meta name="description" content="Users with bulk actions, organizations with teams, audit log, two-factor and passkeys, limited roles, additional fields, analytics and footprint of Better Auth Admin.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Features: Better Auth Admin">
+<meta property="og:description" content="Manage users, organizations, teams, sessions, audit logs, analytics and custom fields inside your own app.">
+<meta property="og:image" content="https://better-auth-dash.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-dash.bythanh.dev/features/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-dash.bythanh.dev/features/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- HEADER:START -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Admin</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../">Overview</a>
+      <a href="../install/">Install</a>
+      <a href="../features/" aria-current="page">Features</a>
+      <a href="../customize/">Customize</a>
+      <a href="../docs/">Docs</a>
+    </nav>
+  </div>
+</header>
+<!-- HEADER:END -->
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Features</h1>
+      <p>Everything runs against your Better Auth server and database, with every permission checked on the server.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="feature-rows">
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h2>Users with bulk actions</h2>
+            <p>Search by name or email, filter by status or admin role, and inspect sessions, linked accounts, two-factor status and passkeys. Select multiple users to ban, unban, sign out everywhere or delete with confirmation.</p>
+            <a class="feature-link" href="../docs/access/">Access and security</a>
+          </div>
+          <div class="feature-shot">
+            <div class="feature-shot-frame">
+              <img class="shot-light" src="../images/users-light.webp" width="2320" height="1480" alt="Users table in light mode with three users selected and bulk action buttons for Ban, Unban, Sign out everywhere and Delete">
+              <img class="shot-dark" src="../images/users-dark.webp" width="2320" height="1480" alt="Users table in dark mode with three users selected and bulk action buttons for Ban, Unban, Sign out everywhere and Delete">
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-row flip">
+          <div class="feature-copy">
+            <h2>Organizations with teams</h2>
+            <p>Browse and manage every organization in your app: custom fields, members, roles, pending invitations and teams. Your organization hooks and limits still apply, and the last owner cannot be removed or demoted.</p>
+            <a class="feature-link" href="../docs/configuration/#additional-fields">Custom fields and options</a>
+          </div>
+          <div class="feature-shot">
+            <div class="feature-shot-frame">
+              <img class="shot-light" src="../images/organization-light.webp" width="2320" height="2120" loading="lazy" alt="Organization page for Granite Robotics in light mode showing custom fields, members with role selectors and four teams">
+              <img class="shot-dark" src="../images/organization-dark.webp" width="2320" height="2120" loading="lazy" alt="Organization page for Granite Robotics in dark mode showing custom fields, members with role selectors and four teams">
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h2>Audit log</h2>
+            <p>Opt in with <code>auditLog: true</code> to record every admin change in your own database: who acted, on whom, when, from which IP address and whether it succeeded. Optionally add account events such as sign-ins and failed attempts.</p>
+            <a class="feature-link" href="../docs/audit-log/">Audit log documentation</a>
+          </div>
+          <div class="feature-shot">
+            <div class="feature-shot-frame">
+              <img class="shot-light" src="../images/audit-log-light.webp" width="2320" height="1480" loading="lazy" alt="Audit log page in light mode with filters for admin, action, result and dates, plus Export CSV">
+              <img class="shot-dark" src="../images/audit-log-dark.webp" width="2320" height="1480" loading="lazy" alt="Audit log page in dark mode with filters for admin, action, result and dates, plus Export CSV">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <th scope="row">Two-factor and passkeys</th>
+              <td>Works automatically with Better Auth's <code>twoFactor()</code> and <code>passkey()</code> plugins. Admins with <code>set-password</code> can turn off two-factor for a user who lost their phone, unlock a locked account, or remove a passkey.</td>
+            </tr>
+            <tr>
+              <th scope="row">Limited roles</th>
+              <td>Define roles such as <code>support</code> in the <code>admin()</code> plugin. The UI hides actions a role lacks, the server enforces every check, and admins cannot act on users who hold higher permissions.</td>
+            </tr>
+            <tr>
+              <th scope="row">Additional fields</th>
+              <td>Displays <code>additionalFields</code> on users, organizations, members and teams. Fields with <code>input: false</code> stay read-only unless listed in <code>editableFields</code>; fields with <code>returned: false</code> are never sent to the browser.</td>
+            </tr>
+            <tr>
+              <th scope="row">Analytics and world map</th>
+              <td>Opt in with <code>analytics: true</code> to track sign-ins, active users, cohort retention and countries using your CDN's country header or your own GeoIP lookup function.</td>
+            </tr>
+            <tr>
+              <th scope="row">CSV export</th>
+              <td>Export users and audit log entries to CSV directly from the dashboard with your active filters applied.</td>
+            </tr>
+            <tr>
+              <th scope="row">Quick search</th>
+              <td>Press <code>⌘K</code> or <code>Ctrl K</code> from any page to search users, organizations and navigation items without leaving the keyboard.</td>
+            </tr>
+            <tr>
+              <th scope="row">First admin without SQL</th>
+              <td>While your app has no admin, a signed-in user can request a one-time 15-minute code written to the server log and enter it in the dashboard.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="facts">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-label">Footprint</span>
+        <h2>What it does to your app</h2>
+      </div>
+
+      <div class="data-table-wrap" style="margin-top:0">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <th scope="row">Calls to outside services</th>
+              <td><strong class="mark">None.</strong> No hosted backend, no API key, no telemetry.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tables added</th>
+              <td><strong class="mark">None by default.</strong> Audit log adds 1 table (<code>adminAuditLog</code>); analytics adds 2 tables (<code>adminMetric</code>, <code>adminUserActivity</code>).</td>
+            </tr>
+            <tr>
+              <th scope="row">Databases tested</th>
+              <td>SQLite, PostgreSQL, MySQL.</td>
+            </tr>
+            <tr>
+              <th scope="row">Better Auth</th>
+              <td>1.7 or later.</td>
+            </tr>
+            <tr>
+              <th scope="row">Size of the UI</th>
+              <td>About 227 KB gzipped, only loaded when an admin opens the dashboard page.</td>
+            </tr>
+            <tr>
+              <th scope="row">License</th>
+              <td>MIT.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER:START -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+
+<script src="../site.js" defer></script>
+</body>
+</html>
