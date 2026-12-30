@@ -1,0 +1,21 @@
+# Better Auth Admin
+
+> The admin dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, audit logs and analytics inside your own app at `/api/auth/dashboard`, with no extra server.
+
+## Setup
+
+- [Agent setup guide](https://better-auth-admin.bythanh.dev/agent-setup.md): Step-by-step instructions for coding agents to install and configure Better Auth Admin in an existing Better Auth project.
+
+## Docs
+
+- [Configuration](https://better-auth-admin.bythanh.dev/docs/configuration/index.md): Plugin options, theming and additionalFields configuration for Better Auth Admin.
+- [Access and security](https://better-auth-admin.bythanh.dev/docs/access/index.md): First admin setup, limited dashboard roles, sign-in security and the security model.
+- [Audit log](https://better-auth-admin.bythanh.dev/docs/audit-log/index.md): Opt-in audit log for admin actions and user account events in your own database.
+- [Analytics](https://better-auth-admin.bythanh.dev/docs/analytics/index.md): Opt-in sign-in counts, active users, cohort retention and country map configuration.
+- [Upgrade from 0.1](https://better-auth-admin.bythanh.dev/docs/upgrade/index.md): How to upgrade from the 0.1 Express adapter to the Better Auth plugin.
+
+## Links
+
+- [GitHub](https://github.com/Tranthanh98/better-auth-dashboard): Source code, issue tracker and releases.
+- [npm](https://www.npmjs.com/package/better-auth-admin): Published package for Better Auth Admin.
+- [Changelog](https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md): Release notes and version history.

@@ -34,7 +34,21 @@
   }
 
   // Copy buttons (only wire up if the page has copy buttons)
-  if (document.querySelector("[data-copy-target], [data-copy-text]")) {
+  if (document.querySelector("[data-copy-target], [data-copy-text], [data-copy-url]")) {
+    const liveRegion = document.createElement("div");
+    liveRegion.className = "sr-only";
+    liveRegion.setAttribute("role", "status");
+    liveRegion.setAttribute("aria-live", "polite");
+    liveRegion.setAttribute("aria-atomic", "true");
+    document.body.appendChild(liveRegion);
+
+    function announce(message) {
+      liveRegion.textContent = "";
+      requestAnimationFrame(() => {
+        liveRegion.textContent = message;
+      });
+    }
+
     async function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         try {
@@ -57,26 +71,78 @@
       return ok;
     }
 
-    document.addEventListener("click", async (event) => {
-      const btn = event.target.closest("[data-copy-target], [data-copy-text]");
-      if (!btn) return;
-      let text = btn.getAttribute("data-copy-text");
-      if (text == null) {
-        const targetId = btn.getAttribute("data-copy-target");
-        const target = targetId ? document.getElementById(targetId) : null;
-        text = target ? target.textContent : "";
-      }
-      if (!text) return;
-      await copyText(text.trim());
+    function showCopyFeedback(btn, ok) {
       const original = btn.dataset.originalLabel || btn.textContent;
       btn.dataset.originalLabel = original;
-      btn.textContent = "Copied";
-      btn.dataset.copied = "true";
+      if (ok) {
+        delete btn.dataset.copyFailed;
+        btn.textContent = "Copied";
+        btn.dataset.copied = "true";
+        announce("Copied to clipboard");
+      } else {
+        delete btn.dataset.copied;
+        btn.textContent = "Copy failed";
+        btn.dataset.copyFailed = "true";
+        announce("Copy failed");
+      }
       clearTimeout(btn._copyTimer);
       btn._copyTimer = setTimeout(() => {
         btn.textContent = original;
         delete btn.dataset.copied;
+        delete btn.dataset.copyFailed;
       }, 1800);
+    }
+
+    document.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-copy-target], [data-copy-text], [data-copy-url]");
+      if (!btn || btn.dataset.copyBusy === "true") return;
+
+      const copyUrl = btn.getAttribute("data-copy-url");
+      let text = null;
+      if (copyUrl != null) {
+        btn.dataset.copyBusy = "true";
+        const loading = fetch(copyUrl).then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.text();
+        });
+        // Safari only allows a clipboard write that starts during the click,
+        // so start it now and hand it the text as a promise.
+        let written = null;
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          const blob = loading.then((md) => new Blob([md.trim()], { type: "text/plain" }));
+          written = navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]).then(
+            () => true,
+            () => false
+          );
+          blob.catch(() => {});
+        }
+        try {
+          text = await loading;
+          if (written && (await written)) {
+            showCopyFeedback(btn, true);
+            return;
+          }
+        } catch {
+          showCopyFeedback(btn, false);
+          return;
+        } finally {
+          delete btn.dataset.copyBusy;
+        }
+      } else {
+        text = btn.getAttribute("data-copy-text");
+        if (text == null) {
+          const targetId = btn.getAttribute("data-copy-target");
+          const target = targetId ? document.getElementById(targetId) : null;
+          text = target ? target.textContent : "";
+        }
+      }
+
+      if (!text) {
+        showCopyFeedback(btn, false);
+        return;
+      }
+      const ok = await copyText(text.trim());
+      showCopyFeedback(btn, ok);
     });
   }
 

@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/upgrade/">
+<link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -71,7 +72,13 @@
 
     <main id="main" class="docs-main">
       <article class="docs-article">
-<h1 id="upgrade-from-01">Upgrade from 0.1</h1>
+<header class="docs-title-row">
+  <h1 id="upgrade-from-01">Upgrade from 0.1</h1>
+  <div class="docs-md-actions">
+    <button type="button" class="copy-btn" data-copy-url="index.md">Copy as Markdown</button>
+    <a class="docs-md-link" href="index.md">View as Markdown</a>
+  </div>
+</header>
 <ol><li>Update Better Auth to 1.7 or later.</li><li>Add <code>adminDashboard()</code> to your Better Auth plugins.</li><li>Open <code>/api/auth/dashboard</code> instead of <code>/admin</code>.</li><li>Remove <code>betterAuthAdmin()</code> from your Express app.</li></ol>
 <p><code>betterAuthAdmin()</code> is deprecated but still serves user management at <code>/admin</code>. Without the plugin, organization pages show setup instructions, search covers email only, and the &quot;active&quot; filter and count are not available.</p>
       </article>

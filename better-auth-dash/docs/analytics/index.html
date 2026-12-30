@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/analytics/">
+<link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -71,7 +72,13 @@
 
     <main id="main" class="docs-main">
       <article class="docs-article">
-<h1 id="analytics">Analytics</h1>
+<header class="docs-title-row">
+  <h1 id="analytics">Analytics</h1>
+  <div class="docs-md-actions">
+    <button type="button" class="copy-btn" data-copy-url="index.md">Copy as Markdown</button>
+    <a class="docs-md-link" href="index.md">View as Markdown</a>
+  </div>
+</header>
 <div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminDashboard</span>({ analytics: <span class="syn-kw">true</span> });</code></pre></div>
 <p>This adds two small tables, <code>adminMetric</code> and <code>adminUserActivity</code>. Create them with the same commands as for the <a href="../audit-log/">audit log</a>. Figures are collected from then on: earlier days stay blank, and retention needs about three weeks.</p>
 <p>The world map needs to know where a country comes from. Choose one:</p>

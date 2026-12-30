@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/access/">
+<link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -71,7 +72,13 @@
 
     <main id="main" class="docs-main">
       <article class="docs-article">
-<h1 id="access-and-security">Access and security</h1>
+<header class="docs-title-row">
+  <h1 id="access-and-security">Access and security</h1>
+  <div class="docs-md-actions">
+    <button type="button" class="copy-btn" data-copy-url="index.md">Copy as Markdown</button>
+    <a class="docs-md-link" href="index.md">View as Markdown</a>
+  </div>
+</header>
 <h2 id="create-the-first-admin">Create the first admin</h2>
 <ol><li>Sign up in your app, then open the dashboard with that account.</li><li>Click <strong>Write a code to the server log</strong>.</li><li>Copy the code from your terminal or your host's logs into the dashboard.</li></ol>
 <p>Only someone who can read your server's log can do this. The code works for 15 minutes and only for the account that asked for it. Once the app has an admin, this page is gone. <code>firstAdminSetup: false</code> turns it off.</p>

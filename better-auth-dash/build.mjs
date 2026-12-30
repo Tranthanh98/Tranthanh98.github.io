@@ -74,10 +74,10 @@ const DOCS_PAGES = [
   },
 ];
 
-/** Hand-written pages whose header/footer (and docs sidebar) are synced between comment markers. */
+/** Hand-written pages whose header/footer (and docs sidebar / agent prompt) are synced between comment markers. */
 const HANDWRITTEN_PAGES = [
-  { file: "index.html", rootRel: "", activeTab: "overview" },
-  { file: "install/index.html", rootRel: "../", activeTab: "install" },
+  { file: "index.html", rootRel: "", activeTab: "overview", agentPrompt: "hidden" },
+  { file: "install/index.html", rootRel: "../", activeTab: "install", agentPrompt: "code" },
   { file: "features/index.html", rootRel: "../", activeTab: "features" },
   { file: "customize/index.html", rootRel: "../", activeTab: "customize" },
   { file: "docs/index.html", rootRel: "../", activeTab: "docs", docsSlug: "" },
@@ -259,6 +259,80 @@ function rewriteHref(rawHref, currentSlug, sourceName, lineNo, linkTargets) {
   return hash ? `${dest}#${hash}` : dest;
 }
 
+function rewriteMdHref(rawHref, currentSlug, sourceName, lineNo) {
+  if (/^https?:\/\//.test(rawHref) || rawHref.startsWith("#")) {
+    return rawHref;
+  }
+  const match = rawHref.match(/^(?:\.\/)?([a-z0-9.-]+\.md)(?:#([a-z0-9-]+))?$/i);
+  if (!match) {
+    throw new Error(`${sourceName}:${lineNo}: Unsupported link target "${rawHref}"`);
+  }
+  const [, mdFile, hash] = match;
+  if (!MD_FILE_TO_SLUG.has(mdFile)) {
+    throw new Error(`${sourceName}:${lineNo}: Unknown Markdown link "${rawHref}"`);
+  }
+  const targetSlug = MD_FILE_TO_SLUG.get(mdFile);
+  const prefix = currentSlug === "" ? "" : "../";
+  const dest = `${prefix}${targetSlug}/index.md`;
+  return hash ? `${dest}#${hash}` : dest;
+}
+
+/** Rewrite relative Markdown links for served /docs/<slug>/index.md files, preserving code blocks and inline code. */
+function rewriteMarkdownForSite(markdown, currentSlug, sourceName) {
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  let inFence = false;
+  return lines
+    .map((line, idx) => {
+      const lineNo = idx + 1;
+      if (line.startsWith("```")) {
+        inFence = !inFence;
+        return line;
+      }
+      if (inFence) return line;
+
+      let out = "";
+      let i = 0;
+      while (i < line.length) {
+        if (line[i] === "`") {
+          const end = line.indexOf("`", i + 1);
+          if (end === -1) {
+            out += line.slice(i);
+            break;
+          }
+          out += line.slice(i, end + 1);
+          i = end + 1;
+          continue;
+        }
+        if (line[i] === "[") {
+          let j = i + 1;
+          while (j < line.length && line[j] !== "]") {
+            if (line[j] === "`") {
+              const codeEnd = line.indexOf("`", j + 1);
+              j = codeEnd === -1 ? line.length : codeEnd + 1;
+            } else {
+              j += 1;
+            }
+          }
+          if (j < line.length && line[j] === "]" && line[j + 1] === "(") {
+            const closeParen = line.indexOf(")", j + 2);
+            if (closeParen !== -1) {
+              const label = line.slice(i + 1, j);
+              const rawHref = line.slice(j + 2, closeParen).trim();
+              const nextHref = rewriteMdHref(rawHref, currentSlug, sourceName, lineNo);
+              out += `[${label}](${nextHref})`;
+              i = closeParen + 1;
+              continue;
+            }
+          }
+        }
+        out += line[i];
+        i += 1;
+      }
+      return out;
+    })
+    .join("\n");
+}
+
 /** Strict inline Markdown parser: supports `code`, **bold**, and [text](url). Rejects anything else. */
 function parseInline(text, ctx, lineNo) {
   let out = "";
@@ -411,6 +485,8 @@ function parseMarkdown(markdown, currentSlug, sourceName) {
   const ctx = { currentSlug, sourceName, linkTargets };
 
   let title = null;
+  let titleId = null;
+  let titleHtml = null;
   let codeCounter = 0;
   const blocks = [];
   let i = 0;
@@ -485,7 +561,8 @@ function parseMarkdown(markdown, currentSlug, sourceName) {
           throw new Error(`${sourceName}:${lineNo}: Multiple H1 headings are not supported`);
         }
         title = plain;
-        blocks.push(`<h1 id="${escapeHtml(id)}">${parseInline(rawHeading, ctx, lineNo)}</h1>`);
+        titleId = id;
+        titleHtml = parseInline(rawHeading, ctx, lineNo);
       } else {
         if (level === 2) headings.push({ id, text: plain });
         blocks.push(`<h${level} id="${escapeHtml(id)}">${parseInline(rawHeading, ctx, lineNo)}</h${level}>`);
@@ -580,7 +657,7 @@ function parseMarkdown(markdown, currentSlug, sourceName) {
     throw new Error(`${sourceName}: Missing H1 heading`);
   }
 
-  return { title, html: blocks.join("\n"), headings, headingIds, linkTargets };
+  return { title, titleId, titleHtml, html: blocks.join("\n"), headings, headingIds, linkTargets };
 }
 
 function renderMarkdownDocPage({ page, index, parsed }) {
@@ -633,6 +710,7 @@ ${parsed.headings.map((h) => `        <li><a href="#${escapeHtml(h.id)}">${escap
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="${SITE_ORIGIN}${canonicalPath}">
+<link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="${rootRel}favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="${rootRel}favicon-32.png">
 <link rel="apple-touch-icon" href="${rootRel}apple-touch-icon.png">
@@ -650,6 +728,13 @@ ${renderHeader(rootRel, "docs")}
 
     <main id="main" class="docs-main">
       <article class="docs-article">
+<header class="docs-title-row">
+  <h1 id="${escapeHtml(parsed.titleId)}">${parsed.titleHtml}</h1>
+  <div class="docs-md-actions">
+    <button type="button" class="copy-btn" data-copy-url="index.md">Copy as Markdown</button>
+    <a class="docs-md-link" href="index.md">View as Markdown</a>
+  </div>
+</header>
 ${parsed.html}
       </article>
 
@@ -680,13 +765,39 @@ function writeIfChanged(filePath, content) {
   return true;
 }
 
+function renderLlmsTxt(mdPages) {
+  const docLines = mdPages
+    .map(({ page }) => `- [${page.navTitle}](${SITE_ORIGIN}/docs/${page.slug}/index.md): ${page.description}`)
+    .join("\n");
+
+  return `# Better Auth Admin
+
+> The admin dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, audit logs and analytics inside your own app at \`/api/auth/dashboard\`, with no extra server.
+
+## Setup
+
+- [Agent setup guide](${SITE_ORIGIN}/agent-setup.md): Step-by-step instructions for coding agents to install and configure Better Auth Admin in an existing Better Auth project.
+
+## Docs
+
+${docLines}
+
+## Links
+
+- [GitHub](${REPO_URL}): Source code, issue tracker and releases.
+- [npm](https://www.npmjs.com/package/better-auth-admin): Published package for Better Auth Admin.
+- [Changelog](${REPO_URL}/blob/master/CHANGELOG.md): Release notes and version history.
+`;
+}
+
 // 1. Parse all Markdown docs pages first and validate all internal links/anchors
 const parsedMdPages = DOCS_PAGES.map((page, index) => {
   if (!page.file) return null;
   const sourceName = path.join(docsSrcDir, page.file);
   const md = fs.readFileSync(sourceName, "utf8");
   const parsed = parseMarkdown(md, page.slug, sourceName);
-  return { page, index, parsed };
+  const siteMd = rewriteMarkdownForSite(md, page.slug, sourceName);
+  return { page, index, parsed, siteMd };
 }).filter(Boolean);
 
 const idsBySlug = new Map(parsedMdPages.map(({ page, parsed }) => [page.slug, parsed.headingIds]));
@@ -701,14 +812,21 @@ for (const { parsed } of parsedMdPages) {
   }
 }
 
-for (const { page, index, parsed } of parsedMdPages) {
+for (const { page, index, parsed, siteMd } of parsedMdPages) {
   const outPath = path.join(docsOutDir, page.slug, "index.html");
   const html = renderMarkdownDocPage({ page, index, parsed });
   const changed = writeIfChanged(outPath, html);
   console.log(`${changed ? "Built" : "Unchanged"} ${path.relative(__dirname, outPath)} (${(Buffer.byteLength(html) / 1024).toFixed(1)} KB)`);
+
+  const mdOutPath = path.join(docsOutDir, page.slug, "index.md");
+  const mdChanged = writeIfChanged(mdOutPath, siteMd);
+  console.log(`${mdChanged ? "Built" : "Unchanged"} ${path.relative(__dirname, mdOutPath)} (${(Buffer.byteLength(siteMd) / 1024).toFixed(1)} KB)`);
 }
 
-// 2. Sync shared header, footer (and docs sidebar) into hand-written pages
+// 2. Sync shared header, footer, docs sidebar and agent setup prompt into hand-written pages
+const agentPromptPath = path.join(__dirname, "agent-setup.md");
+const agentPromptRaw = fs.readFileSync(agentPromptPath, "utf8").replace(/\r\n/g, "\n").trim();
+
 for (const entry of HANDWRITTEN_PAGES) {
   const fullPath = path.join(__dirname, entry.file);
   let html = fs.readFileSync(fullPath, "utf8");
@@ -717,11 +835,32 @@ for (const entry of HANDWRITTEN_PAGES) {
   if (entry.docsSlug !== undefined) {
     html = replaceBetweenMarkers(html, "DOCS_SIDEBAR", renderDocsSidebar(entry.docsSlug), entry.file);
   }
+  if (entry.agentPrompt === "hidden") {
+    html = replaceBetweenMarkers(
+      html,
+      "AGENT_PROMPT",
+      `<div id="agent-setup-prompt" hidden>${escapeHtml(agentPromptRaw)}</div>`,
+      entry.file
+    );
+  } else if (entry.agentPrompt === "code") {
+    html = replaceBetweenMarkers(
+      html,
+      "AGENT_PROMPT",
+      `<pre class="agent-prompt-pre" tabindex="0" aria-label="Agent setup prompt"><code id="agent-setup-prompt">${escapeHtml(agentPromptRaw)}</code></pre>`,
+      entry.file
+    );
+  }
   const changed = writeIfChanged(fullPath, html);
   console.log(`${changed ? "Synced" : "Unchanged"} ${entry.file}`);
 }
 
-// 3. Write sitemap.xml
+// 3. Write llms.txt
+const llmsTxt = renderLlmsTxt(parsedMdPages);
+const llmsPath = path.join(__dirname, "llms.txt");
+const llmsChanged = writeIfChanged(llmsPath, llmsTxt);
+console.log(`${llmsChanged ? "Wrote" : "Unchanged"} llms.txt`);
+
+// 4. Write sitemap.xml
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${SITEMAP_PATHS.map((p) => `  <url><loc>${SITE_ORIGIN}${p}</loc></url>`).join("\n")}
