@@ -1,4 +1,4 @@
-/* Better Auth Admin — shared stylesheet (flat, square corners, 1px borders) */
+/* Better Auth Panel — shared stylesheet (flat, square corners, 1px borders) */
 :root {
   color-scheme: light dark;
 
@@ -936,6 +936,8 @@ code {
 .syn-cm { color: var(--syn-cm); }
 .syn-num { color: var(--syn-num); }
 .syn-fn { color: var(--syn-fn); }
+.syn-add { color: var(--success); }
+.syn-del { color: var(--destructive); }
 
 /* Install section */
 .install-grid {
@@ -995,6 +997,10 @@ code {
 
 .step-item p:last-child {
   margin-bottom: 0;
+}
+
+.step-item .code-panel + p {
+  margin-top: 10px;
 }
 
 .step-item code:not(pre code) {
@@ -1889,6 +1895,16 @@ code {
   border: 1px solid var(--border);
   padding: 1px 5px;
   color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.docs-article h1 > code {
+  font-size: 0.78em;
+  padding: 2px 7px;
+}
+
+.docs-article h2 > code {
+  font-size: 0.82em;
 }
 
 .docs-article .code-panel {

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Better Auth Admin: the admin dashboard plugin for Better Auth</title>
-<meta name="description" content="The admin dashboard plugin for Better Auth. Add one line to your config and manage users, organizations and sessions inside your own app. Open source, with no extra server to run.">
+<title>Better Auth Panel: the admin dashboard plugin for Better Auth</title>
+<meta name="description" content="The open-source admin panel for Better Auth. Add one line to your config and manage users, organizations and sessions inside your own app, with no extra server to run.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Better Auth Admin">
+<meta property="og:title" content="Better Auth Panel">
 <meta property="og:description" content="Add one line to your config and manage users, organizations and sessions inside your own app. Open source, with no extra server to run.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -68,13 +68,13 @@
         <div class="hero-controls">
           <div class="cmd-box" data-tabs>
             <div class="tab-bar" role="tablist" aria-label="Package manager">
-              <button type="button" class="tab-btn" role="tab" id="pm-npm" aria-selected="true" tabindex="0" data-cmd="npm install better-auth-admin">npm</button>
-              <button type="button" class="tab-btn" role="tab" id="pm-pnpm" aria-selected="false" tabindex="-1" data-cmd="pnpm add better-auth-admin">pnpm</button>
-              <button type="button" class="tab-btn" role="tab" id="pm-yarn" aria-selected="false" tabindex="-1" data-cmd="yarn add better-auth-admin">yarn</button>
-              <button type="button" class="tab-btn" role="tab" id="pm-bun" aria-selected="false" tabindex="-1" data-cmd="bun add better-auth-admin">bun</button>
+              <button type="button" class="tab-btn" role="tab" id="pm-npm" aria-selected="true" tabindex="0" data-cmd="npm install better-auth-panel">npm</button>
+              <button type="button" class="tab-btn" role="tab" id="pm-pnpm" aria-selected="false" tabindex="-1" data-cmd="pnpm add better-auth-panel">pnpm</button>
+              <button type="button" class="tab-btn" role="tab" id="pm-yarn" aria-selected="false" tabindex="-1" data-cmd="yarn add better-auth-panel">yarn</button>
+              <button type="button" class="tab-btn" role="tab" id="pm-bun" aria-selected="false" tabindex="-1" data-cmd="bun add better-auth-panel">bun</button>
             </div>
             <div class="cmd-row">
-              <code id="hero-install-cmd" data-cmd-output><span class="cmd-name">npm</span> install <span class="syn-str">better-auth-admin</span></code>
+              <code id="hero-install-cmd" data-cmd-output><span class="cmd-name">npm</span> install <span class="syn-str">better-auth-panel</span></code>
               <button type="button" class="copy-btn" data-copy-target="hero-install-cmd">Copy</button>
             </div>
           </div>
@@ -85,28 +85,28 @@
             <button type="button" class="btn btn-agent" data-copy-target="agent-setup-prompt">Copy agent prompt</button>
           </div>
           <!-- AGENT_PROMPT:START -->
-<div id="agent-setup-prompt" hidden>Add Better Auth Admin to this project. It is an admin dashboard that runs as a Better Auth plugin inside this app, at `/dashboard` under the Better Auth base path (normally `/api/auth/dashboard`).
+<div id="agent-setup-prompt" hidden>Add Better Auth Panel to this project. It is an admin dashboard that runs as a Better Auth plugin inside this app, at `/dashboard` under the Better Auth base path (normally `/api/auth/dashboard`).
 
-Docs: https://better-auth-admin.bythanh.dev/llms.txt (read a linked page when you need more detail)
+Docs: https://better-auth-panel.bythanh.dev/llms.txt (read a linked page when you need more detail)
 
 1. Look at the project first. Find the Better Auth config (the file that calls `betterAuth()`), the installed `better-auth` version, the package manager, the database adapter, and the route that serves Better Auth. If the project does not use Better Auth, stop and tell me.
 2. `better-auth` must be 1.7 or later. If it is older, tell me what the update involves and ask before you update it.
-3. Install `better-auth-admin` with the project's package manager.
+3. Install `better-auth-panel` with the project's package manager. If the project has `better-auth-admin`, that is the old name of the same package: remove it and update its import.
 4. Edit the existing Better Auth config. Keep every option and plugin that is already there:
 
    ```ts
    import { admin } from &quot;better-auth/plugins&quot;;
-   import { adminDashboard } from &quot;better-auth-admin/plugin&quot;;
+   import { adminPanel } from &quot;better-auth-panel/plugin&quot;;
 
    plugins: [
      // ...existing plugins
      admin(), // required: add it only if it is missing
-     adminDashboard(),
+     adminPanel(),
    ]
    ```
 
    Do not add `organization()` unless I ask for it. If it is there already, the dashboard also shows organizations.
-5. If admins sign in with anything other than email and password (social login, passkeys, two-factor), or the app has its own login page, set `adminDashboard({ loginUrl: &quot;/login&quot; })` with the app's real path. That page must send people back to the `callbackURL` query parameter after sign-in.
+5. If admins sign in with anything other than email and password (social login, passkeys, two-factor), or the app has its own login page, set `adminPanel({ loginUrl: &quot;/login&quot; })` with the app's real path. That page must send people back to the `callbackURL` query parameter after sign-in.
 6. The dashboard itself adds no tables. If you added `admin()`, it needs new columns on the user and session tables:
    - built-in database adapter: `npx auth@latest migrate`
    - Drizzle or Prisma: `npx auth@latest generate`, then the project's own migration command
@@ -123,13 +123,13 @@ When you are done, tell me what you changed, and how to become the first admin: 
       </div>
 
       <div class="hero-shot">
-        <img class="shot-light" src="images/overview-light.webp" width="2560" height="2600" alt="Better Auth Admin overview in light mode showing user totals, sign-up chart, attention items and users by country map">
-        <img class="shot-dark" src="images/overview-dark.webp" width="2560" height="2600" alt="Better Auth Admin overview in dark mode showing user totals, sign-up chart, attention items and users by country map">
+        <img class="shot-light" src="images/overview-light.webp" width="2560" height="2600" alt="Better Auth Panel overview in light mode showing user totals, sign-up chart, attention items and users by country map">
+        <img class="shot-dark" src="images/overview-dark.webp" width="2560" height="2600" alt="Better Auth Panel overview in dark mode showing user totals, sign-up chart, attention items and users by country map">
       </div>
     </div>
   </section>
 
-  <section class="overview-links-section" aria-label="Explore Better Auth Admin">
+  <section class="overview-links-section" aria-label="Explore Better Auth Panel">
     <div class="wrap">
       <div class="overview-links">
         <a class="overview-link" href="install/">
@@ -156,7 +156,7 @@ When you are done, tell me what you changed, and how to become the first admin: 
       <div class="footer-links">
         <a href="docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features: Better Auth Admin</title>
-<meta name="description" content="Users with bulk actions, organizations with teams, audit log, two-factor and passkeys, limited roles, additional fields, analytics and footprint of Better Auth Admin.">
+<title>Features: Better Auth Panel</title>
+<meta name="description" content="Users with bulk actions, organizations with teams, custom actions, audit log, two-factor and passkeys, limited roles, additional fields, analytics and footprint of Better Auth Panel.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Features: Better Auth Admin">
-<meta property="og:description" content="Manage users, organizations, teams, sessions, audit logs, analytics and custom fields inside your own app.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/features/">
+<meta property="og:title" content="Features: Better Auth Panel">
+<meta property="og:description" content="Manage users, organizations, teams, sessions, custom actions, audit logs, analytics and custom fields inside your own app.">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/features/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/features/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/features/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -89,8 +89,8 @@
           </div>
           <div class="feature-shot">
             <div class="feature-shot-frame">
-              <img class="shot-light" src="../images/organization-light.webp" width="2320" height="2120" loading="lazy" alt="Organization page for Granite Robotics in light mode showing custom fields, members with role selectors and four teams">
-              <img class="shot-dark" src="../images/organization-dark.webp" width="2320" height="2120" loading="lazy" alt="Organization page for Granite Robotics in dark mode showing custom fields, members with role selectors and four teams">
+              <img class="shot-light" src="../images/organization-light.webp" width="2320" height="2120" loading="lazy" alt="Organization page for Granite Robotics in light mode showing custom fields, a custom action, members with role selectors and teams">
+              <img class="shot-dark" src="../images/organization-dark.webp" width="2320" height="2120" loading="lazy" alt="Organization page for Granite Robotics in dark mode showing custom fields, a custom action, members with role selectors and teams">
             </div>
           </div>
         </article>
@@ -113,6 +113,10 @@
       <div class="data-table-wrap">
         <table class="data-table">
           <tbody>
+            <tr>
+              <th scope="row">Custom actions</th>
+              <td>Add server-side buttons with typed input fields to user and organization pages using <code>userAction()</code> and <code>organizationAction()</code>, with role checks, idempotency keys and audit logging. See <a href="../docs/actions/">Custom actions</a>.</td>
+            </tr>
             <tr>
               <th scope="row">Two-factor and passkeys</th>
               <td>Works automatically with Better Auth's <code>twoFactor()</code> and <code>passkey()</code> plugins. Admins with <code>set-password</code> can turn off two-factor for a user who lost their phone, unlock a locked account, or remove a passkey.</td>
@@ -195,7 +199,7 @@
       <div class="footer-links">
         <a href="../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom actions: Better Auth Panel</title>
+<meta name="description" content="Add custom buttons and server-side actions to user and organization pages in Better Auth Panel.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Custom actions: Better Auth Panel">
+<meta property="og:description" content="Add custom buttons and server-side actions to user and organization pages in Better Auth Panel.">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/actions/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/actions/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Panel</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../../">Overview</a>
+      <a href="../../install/">Install</a>
+      <a href="../../features/">Features</a>
+      <a href="../../customize/">Customize</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="docs-layout">
+    <nav class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-title">Documentation</div>
+      <ul>
+        <li><a href="../">Overview</a></li>
+        <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../actions/" aria-current="page">Custom actions</a></li>
+        <li><a href="../access/">Access and security</a></li>
+        <li><a href="../audit-log/">Audit log</a></li>
+        <li><a href="../analytics/">Analytics</a></li>
+        <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
+        <li><a href="../questions/">Questions</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="docs-main">
+      <article class="docs-article">
+<header class="docs-title-row">
+  <h1 id="custom-actions">Custom actions</h1>
+  <div class="docs-md-actions">
+    <button type="button" class="copy-btn" data-copy-url="index.md">Copy as Markdown</button>
+    <a class="docs-md-link" href="index.md">View as Markdown</a>
+  </div>
+</header>
+<p>Add your own buttons to the user and organization pages, such as refunding a payment, resending a welcome email or changing a plan. Your functions run on your server, so they can call your database, mailer or billing client directly.</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-kw">import</span> {
+  adminPanel,
+  organizationAction,
+  userAction,
+  type ActionResult,
+} <span class="syn-kw">from</span> <span class="syn-str">&quot;better-auth-panel/plugin&quot;</span>;
+
+<span class="syn-fn">adminPanel</span>({
+  actions: [
+    <span class="syn-fn">userAction</span>({
+      id: <span class="syn-str">&quot;refund&quot;</span>,
+      label: <span class="syn-str">&quot;Refund&quot;</span>,
+      description: <span class="syn-str">&quot;Returns money from the last payment.&quot;</span>,
+      roles: [<span class="syn-str">&quot;admin&quot;</span>, <span class="syn-str">&quot;support&quot;</span>],
+      destructive: <span class="syn-kw">true</span>,
+      fields: {
+        amount: { type: <span class="syn-str">&quot;number&quot;</span>, label: <span class="syn-str">&quot;Amount (USD)&quot;</span>, audit: <span class="syn-kw">true</span> },
+        reason: { type: [<span class="syn-str">&quot;duplicate&quot;</span>, <span class="syn-str">&quot;fraud&quot;</span>, <span class="syn-str">&quot;other&quot;</span>], required: <span class="syn-kw">false</span> },
+        note: { type: <span class="syn-str">&quot;string&quot;</span>, multiline: <span class="syn-kw">true</span>, required: <span class="syn-kw">false</span> },
+      },
+      isAvailable: ({ user }) =&gt; <span class="syn-fn">Boolean</span>(user.stripeCustomerId),
+      run: <span class="syn-kw">async</span> ({ user, input, runId }): Promise&lt;ActionResult&gt; =&gt; {
+        <span class="syn-kw">const</span> payment = <span class="syn-kw">await</span> <span class="syn-fn">findLastPayment</span>(user.id);
+        <span class="syn-fn">if</span> (!payment) <span class="syn-kw">return</span> { error: <span class="syn-str">&quot;This user has no payment to refund&quot;</span> };
+        <span class="syn-kw">await</span> <span class="syn-fn">refund</span>(payment.id, input.amount, { idempotencyKey: runId });
+        <span class="syn-kw">return</span> { message: <span class="syn-str">`Refunded $${input.amount}`</span> };
+      },
+    }),
+    <span class="syn-fn">organizationAction</span>({
+      id: <span class="syn-str">&quot;sync-billing&quot;</span>,
+      label: <span class="syn-str">&quot;Sync billing&quot;</span>,
+      run: <span class="syn-kw">async</span> ({ organization }): Promise&lt;ActionResult&gt; =&gt; {
+        <span class="syn-kw">await</span> <span class="syn-fn">syncCustomer</span>(organization.id);
+        <span class="syn-kw">return</span> { message: <span class="syn-str">`Synced ${organization.name}`</span> };
+      },
+    }),
+  ],
+});</code></pre></div>
+<p>Apps that do not set <code>actions</code> see no change and make no extra requests.</p>
+<h2 id="options">Options</h2>
+<p>Use <code>userAction()</code> for the user page and <code>organizationAction()</code> for the organization page.</p>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>required</td><td>Lowercase letters, digits and dashes. Unique among user actions, and among organization actions.</td></tr><tr><td><code>label</code></td><td>required</td><td>Text of the button and the dialog title.</td></tr><tr><td><code>description</code></td><td>none</td><td>Shown in the Actions panel and in the dialog.</td></tr><tr><td><code>roles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Dashboard roles that may run it. Users in <code>adminUserIds</code> always may.</td></tr><tr><td><code>destructive</code></td><td><code>false</code></td><td>Uses the destructive button style.</td></tr><tr><td><code>fields</code></td><td>none</td><td>Input to ask for before running. See <a href="#fields">Fields</a>.</td></tr><tr><td><code>isAvailable</code></td><td>always</td><td>Function returning a boolean (or promise) that decides whether to offer the action for a target.</td></tr><tr><td><code>run</code></td><td>required</td><td>Function that runs on your server when the admin submits the dialog.</td></tr></tbody></table></div>
+<p>Invalid definitions stop the server at startup: an invalid or repeated <code>id</code>, an empty <code>label</code>, an unsupported field type, an explicit role that cannot open the dashboard, or an <code>organizationAction()</code> without Better Auth's organization plugin.</p>
+<p>If <code>isAvailable</code> throws, the action is hidden, the error is written to the server log and the rest of the page still works.</p>
+<h2 id="fields">Fields</h2>
+<p>Fields use the same format as Better Auth's <code>additionalFields</code>, limited to <code>string</code>, <code>number</code>, <code>boolean</code>, <code>date</code> and a list of allowed texts (such as <code>[&quot;duplicate&quot;, &quot;fraud&quot;, &quot;other&quot;]</code>). Every field is required unless <code>required: false</code>. Empty text is refused on required <code>string</code> fields and becomes <code>null</code> on optional ones.</p>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td>required</td><td><code>&quot;string&quot;</code>, <code>&quot;number&quot;</code>, <code>&quot;boolean&quot;</code>, <code>&quot;date&quot;</code> or a non-empty array of strings.</td></tr><tr><td><code>label</code></td><td>from name</td><td>Text above the input.</td></tr><tr><td><code>description</code></td><td>none</td><td>Helper text under the input.</td></tr><tr><td><code>required</code></td><td><code>true</code></td><td>Set to <code>false</code> to allow leaving it empty (arrives as <code>null</code>).</td></tr><tr><td><code>multiline</code></td><td><code>false</code></td><td>For <code>&quot;string&quot;</code> fields only: shows a multi-line text area.</td></tr><tr><td><code>audit</code></td><td><code>false</code></td><td>Record the field's value in the audit log instead of only its name.</td></tr><tr><td><code>validator.input</code></td><td>none</td><td>Standard Schema validator (such as Zod), checked on the server.</td></tr></tbody></table></div>
+<p>The server checks every value before calling <code>run</code>, and refuses unknown fields. TypeScript infers <code>input</code> from <code>fields</code>.</p>
+<h2 id="what-run-receives">What <code>run</code> receives</h2>
+<ul><li><code>user</code> or <code>organization</code>: the full row from the database, read fresh for every run. <code>organization.metadata</code> is parsed as an object (or <code>null</code> when empty or invalid JSON).</li><li><code>input</code>: the checked values. Optional fields left empty are <code>null</code>. <code>date</code> fields arrive as <code>Date</code> objects.</li><li><code>admin</code>: <code>{ id, name, email, role }</code> of the admin who ran the action.</li><li><code>runId</code>: a UUID for this dialog session. See <a href="#running-twice">Running twice</a>.</li><li><code>context</code>: Better Auth's <code>AuthContext</code>, for apps that need <code>context.adapter</code>, <code>context.internalAdapter</code> or <code>context.logger</code>.</li></ul>
+<p><code>isAvailable</code> receives <code>{ user, admin, context }</code> or <code>{ organization, admin, context }</code>.</p>
+<h2 id="results-and-errors">Results and errors</h2>
+<p><code>run</code> returns nothing, <code>{ message }</code> or <code>{ error }</code>:</p>
+<ul><li><strong>Nothing or <code>{ message }</code>:</strong> the dialog closes, the message is shown (or <code>&quot;&lt;label&gt;: done&quot;</code> without one) and the page reloads its data and actions list.</li><li><strong><code>{ error }</code>:</strong> for expected problems, such as a missing payment. The server responds with HTTP 400 (<code>ACTION_REFUSED</code>) and the dialog stays open with that text and what the admin typed.</li><li><strong>Thrown error:</strong> any thrown error, including a Better Auth <code>APIError</code>, may contain secrets. The admin sees <code>&quot;The action failed&quot;</code> (HTTP 500, <code>ACTION_FAILED</code>) and the real error goes only to <code>context.logger.error</code>.</li></ul>
+<h2 id="permissions">Permissions</h2>
+<ul><li><code>roles</code> is the only permission for an action. <code>run</code> runs directly in your app with full server access, so check anything else you need inside <code>run</code> or <code>isAvailable</code>.</li><li>Organization actions do not require <code>organizationManagerRoles</code>: any dashboard admin with one of the action's <code>roles</code> (or in <code>adminUserIds</code>) may run it.</li><li>User actions also require <code>user: [&quot;list&quot;]</code>, because they live on the user page.</li><li>Unknown actions and actions that an admin's role may not run return the same 404 response (<code>ACTION_NOT_FOUND</code>), so names do not leak.</li><li><strong>Protected users and role assignment:</strong> actions count as role permissions. An admin cannot run a user action on a user who has permissions (including actions) that the admin lacks, and cannot assign a role that can run an action they cannot. See <a href="../access/#limited-roles">Limited roles</a>.</li></ul>
+<h2 id="running-twice">Running twice</h2>
+<p>A slow request can be submitted again if an admin thinks it failed. The dashboard disables the button while the action runs and never retries automatically.</p>
+<p>When the dialog opens, it creates a v4 UUID (<code>runId</code>) and keeps the same <code>runId</code> if the admin tries again after an error. Pass <code>runId</code> as an idempotency key to payment providers or store it yourself when an action must not run twice. If a provider refuses the key because the input changed, close the dialog and open it again: that makes a new <code>runId</code>.</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-fn">userAction</span>({
+  id: <span class="syn-str">&quot;charge&quot;</span>,
+  label: <span class="syn-str">&quot;Charge&quot;</span>,
+  run: <span class="syn-kw">async</span> ({ user, runId }): Promise&lt;ActionResult&gt; =&gt; {
+    <span class="syn-kw">await</span> <span class="syn-fn">chargeCustomer</span>(user.id, { idempotencyKey: runId });
+    <span class="syn-kw">return</span> { message: <span class="syn-str">&quot;Charged&quot;</span> };
+  },
+});</code></pre></div>
+<h2 id="audit-log">Audit log</h2>
+<p>When the <a href="../audit-log/">audit log</a> is on, every attempt is recorded as <code>user.run-action</code> or <code>organization.run-action</code> with the admin, target, action <code>id</code> and the names of filled-in fields.</p>
+<ul><li>Field values are not stored by default, because they may contain personal data. Add <code>audit: true</code> to a field to record its value (for example, the refund amount).</li><li>Reserved audit detail names (<code>action</code>, <code>fields</code>, <code>from</code>, <code>to</code>, <code>impersonatedBy</code>) cannot use <code>audit: true</code>.</li><li>Refused and failed runs are recorded as <code>failed</code> with their error code (<code>ACTION_NOT_FOUND</code>, <code>HIGHER_ROLE_PROTECTED</code>, <code>ACTION_UNAVAILABLE</code>, <code>ACTION_REFUSED</code> or <code>ACTION_FAILED</code>). The text of <code>{ error }</code> is never written to the log.</li></ul>
+<h2 id="calling-authapi-inside-run-ts7022">Calling <code>auth.api</code> inside <code>run</code> (TS7022)</h2>
+<p>If <code>run</code> calls your own <code>auth.api</code> inside <code>betterAuth({ ... })</code>, TypeScript can report <code>TS7022</code> (circular type reference) or infer <code>auth</code> as <code>any</code>. Add an explicit <code>: Promise&lt;ActionResult&gt;</code> return type to <code>run</code>:</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-3">Copy</button></div><pre><code id="code-3"><span class="syn-kw">export</span> <span class="syn-kw">const</span> auth = <span class="syn-fn">betterAuth</span>({
+  <span class="syn-cm">// ...</span>
+  plugins: [
+    <span class="syn-fn">admin</span>(),
+    <span class="syn-fn">adminPanel</span>({
+      actions: [
+        <span class="syn-fn">userAction</span>({
+          id: <span class="syn-str">&quot;send-password-reset&quot;</span>,
+          label: <span class="syn-str">&quot;Send password reset&quot;</span>,
+          run: <span class="syn-kw">async</span> ({ user }): Promise&lt;ActionResult&gt; =&gt; {
+            <span class="syn-kw">await</span> auth.api.<span class="syn-fn">requestPasswordReset</span>({
+              body: { email: user.email },
+            });
+            <span class="syn-kw">return</span> { message: <span class="syn-str">&quot;Email sent&quot;</span> };
+          },
+        }),
+      ],
+    }),
+  ],
+});</code></pre></div>
+<p>Endpoints that need a signed-in admin, such as those of the admin plugin, refuse this kind of call, because <code>run</code> passes no session. Use <code>context.internalAdapter</code> instead, for example <code>context.internalAdapter.deleteUserSessions(user.id)</code>.</p>
+      </article>
+
+      <div class="docs-meta">
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/edit/master/docs/actions.md">Edit this page on GitHub</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Documentation pages">
+        <a class="docs-pager-link" href="../configuration/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Configuration</span></a>
+        <a class="docs-pager-link is-next" href="../access/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Access and security</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul>
+        <li><a href="#options">Options</a></li>
+        <li><a href="#fields">Fields</a></li>
+        <li><a href="#what-run-receives">What run receives</a></li>
+        <li><a href="#results-and-errors">Results and errors</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#running-twice">Running twice</a></li>
+        <li><a href="#audit-log">Audit log</a></li>
+        <li><a href="#calling-authapi-inside-run-ts7022">Calling auth.api inside run (TS7022)</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+        <a href="https://github.com/sponsors/Tranthanh98">GitHub Sponsors</a>
+        <a href="https://ko-fi.com/thanhtran2412">Ko-fi</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

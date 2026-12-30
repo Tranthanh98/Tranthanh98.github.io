@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Customize: Better Auth Admin</title>
-<meta name="description" content="Preview accent colors, corner radius and light or dark mode for Better Auth Admin, and copy the theme plugin configuration.">
+<title>Customize: Better Auth Panel</title>
+<meta name="description" content="Preview accent colors, corner radius and light or dark mode, and add custom actions in Better Auth Panel.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Customize: Better Auth Admin">
-<meta property="og:description" content="Preview accent colors, corner radius and light or dark mode, and copy the theme config for Better Auth Admin.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/customize/">
+<meta property="og:title" content="Customize: Better Auth Panel">
+<meta property="og:description" content="Preview accent colors, corner radius and light or dark mode, add custom actions, and copy the plugin config for Better Auth Panel.">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/customize/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/customize/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/customize/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -214,7 +214,7 @@
               <span class="code-filename">auth.ts</span>
               <button type="button" class="copy-btn" data-copy-target="theme-code-out">Copy</button>
             </div>
-            <pre><code id="theme-code-out" data-theme-code>adminDashboard({
+            <pre><code id="theme-code-out" data-theme-code>adminPanel({
   theme: {
     defaultMode: "light",
   },
@@ -225,7 +225,7 @@
 
       <div class="section-head" style="margin-top:40px">
         <h2>Theme options</h2>
-        <p>Pass these inside <code>adminDashboard({ theme: { ... } })</code>. See <a href="../docs/configuration/">full configuration documentation</a> for all plugin options.</p>
+        <p>Pass these inside <code>adminPanel({ theme: { ... } })</code>. See <a href="../docs/configuration/">full configuration documentation</a> for all plugin options.</p>
       </div>
 
       <div class="docs-table-wrap" style="margin-top:0">
@@ -263,6 +263,49 @@
       </div>
     </div>
   </section>
+
+  <section class="section" id="custom-actions">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Custom actions</h2>
+        <p>Add your own buttons to user and organization pages, such as refunding a payment or syncing billing. Your functions run on your server with checked inputs, role permissions and audit logging. See <a href="../docs/actions/">Custom actions</a>.</p>
+      </div>
+
+      <div class="code-panel">
+        <div class="code-panel-bar">
+          <span class="code-filename">auth.ts</span>
+          <button type="button" class="copy-btn" data-copy-target="actions-code">Copy</button>
+        </div>
+        <pre><code id="actions-code"><span class="syn-kw">import</span> {
+  adminPanel,
+  userAction,
+  type ActionResult,
+} <span class="syn-kw">from</span> <span class="syn-str">"better-auth-panel/plugin"</span>;
+
+<span class="syn-fn">adminPanel</span>({
+  actions: [
+    <span class="syn-fn">userAction</span>({
+      id: <span class="syn-str">"refund"</span>,
+      label: <span class="syn-str">"Refund"</span>,
+      description: <span class="syn-str">"Returns money from the last payment."</span>,
+      roles: [<span class="syn-str">"admin"</span>, <span class="syn-str">"support"</span>],
+      destructive: <span class="syn-kw">true</span>,
+      fields: {
+        amount: { type: <span class="syn-str">"number"</span>, label: <span class="syn-str">"Amount (USD)"</span>, audit: <span class="syn-kw">true</span> },
+        reason: { type: [<span class="syn-str">"duplicate"</span>, <span class="syn-str">"fraud"</span>, <span class="syn-str">"other"</span>], required: <span class="syn-kw">false</span> },
+      },
+      run: <span class="syn-kw">async</span> ({ user, input, runId }): Promise&lt;ActionResult&gt; =&gt; {
+        <span class="syn-kw">const</span> payment = <span class="syn-kw">await</span> <span class="syn-fn">findLastPayment</span>(user.id);
+        <span class="syn-kw">if</span> (!payment) <span class="syn-kw">return</span> { error: <span class="syn-str">"This user has no payment to refund"</span> };
+        <span class="syn-kw">await</span> <span class="syn-fn">refund</span>(payment.id, input.amount, { idempotencyKey: runId });
+        <span class="syn-kw">return</span> { message: <span class="syn-str">`Refunded $${input.amount}`</span> };
+      },
+    }),
+  ],
+});</code></pre>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- FOOTER:START -->
@@ -272,7 +315,7 @@
       <div class="footer-links">
         <a href="../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

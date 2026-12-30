@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analytics: Better Auth Admin</title>
+<title>Analytics: Better Auth Panel</title>
 <meta name="description" content="Opt-in sign-in counts, active users, cohort retention and country map configuration.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Analytics: Better Auth Admin">
+<meta property="og:title" content="Analytics: Better Auth Panel">
 <meta property="og:description" content="Opt-in sign-in counts, active users, cohort retention and country map configuration.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/docs/analytics/">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/analytics/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/analytics/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/analytics/">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -62,10 +62,12 @@
       <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../actions/">Custom actions</a></li>
         <li><a href="../access/">Access and security</a></li>
         <li><a href="../audit-log/">Audit log</a></li>
         <li><a href="../analytics/" aria-current="page">Analytics</a></li>
         <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
         <li><a href="../questions/">Questions</a></li>
       </ul>
     </nav>
@@ -79,17 +81,17 @@
     <a class="docs-md-link" href="index.md">View as Markdown</a>
   </div>
 </header>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminDashboard</span>({ analytics: <span class="syn-kw">true</span> });</code></pre></div>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminPanel</span>({ analytics: <span class="syn-kw">true</span> });</code></pre></div>
 <p>This adds two small tables, <code>adminMetric</code> and <code>adminUserActivity</code>. Create them with the same commands as for the <a href="../audit-log/">audit log</a>. Figures are collected from then on: earlier days stay blank, and retention needs about three weeks.</p>
 <p>The world map needs to know where a country comes from. Choose one:</p>
 <div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-cm">// Cloudflare</span>
-<span class="syn-fn">adminDashboard</span>({ analytics: { countryHeader: <span class="syn-str">&quot;cf-ipcountry&quot;</span> } });
+<span class="syn-fn">adminPanel</span>({ analytics: { countryHeader: <span class="syn-str">&quot;cf-ipcountry&quot;</span> } });
 
 <span class="syn-cm">// Vercel</span>
-<span class="syn-fn">adminDashboard</span>({ analytics: { countryHeader: <span class="syn-str">&quot;x-vercel-ip-country&quot;</span> } });
+<span class="syn-fn">adminPanel</span>({ analytics: { countryHeader: <span class="syn-str">&quot;x-vercel-ip-country&quot;</span> } });
 
 <span class="syn-cm">// Your own server, with a GeoIP database of your choice</span>
-<span class="syn-fn">adminDashboard</span>({ analytics: { getCountry: (ip) =&gt; <span class="syn-fn">lookup</span>(ip) } });</code></pre></div>
+<span class="syn-fn">adminPanel</span>({ analytics: { getCountry: (ip) =&gt; <span class="syn-fn">lookup</span>(ip) } });</code></pre></div>
 <p>Only set <code>countryHeader</code> if all traffic goes through that CDN. Otherwise visitors can send the header themselves.</p>
 <div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Turn collection on or off, for example per environment.</td></tr><tr><td><code>countryHeader</code></td><td>none</td><td>Request header with a two-letter country code.</td></tr><tr><td><code>getCountry</code></td><td>none</td><td>Function that returns the two-letter country code of an IP address. It can be async and is given up after 1 second.</td></tr></tbody></table></div>
 <p>Good to know:</p>
@@ -116,7 +118,7 @@
       <div class="footer-links">
         <a href="../../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

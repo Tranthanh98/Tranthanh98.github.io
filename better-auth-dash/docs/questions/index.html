@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Questions: Better Auth Admin</title>
-<meta name="description" content="Answers to common questions about Better Auth Admin, including licensing, production readiness, first admin setup, limited roles and upgrading from 0.1.">
+<title>Questions: Better Auth Panel</title>
+<meta name="description" content="Answers to common questions about Better Auth Panel, including licensing, production readiness, first admin setup, limited roles and upgrading from 0.1.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Questions: Better Auth Admin">
-<meta property="og:description" content="Answers to common questions about Better Auth Admin.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/docs/questions/">
+<meta property="og:title" content="Questions: Better Auth Panel">
+<meta property="og:description" content="Answers to common questions about Better Auth Panel.">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/questions/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/questions/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/questions/">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -64,10 +64,12 @@
       <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../actions/">Custom actions</a></li>
         <li><a href="../access/">Access and security</a></li>
         <li><a href="../audit-log/">Audit log</a></li>
         <li><a href="../analytics/">Analytics</a></li>
         <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
         <li><a href="../questions/" aria-current="page">Questions</a></li>
       </ul>
     </nav>
@@ -76,13 +78,13 @@
     <main id="main" class="docs-main">
       <article class="docs-article">
         <h1>Questions</h1>
-        <p>Answers to common questions about Better Auth Admin.</p>
+        <p>Answers to common questions about Better Auth Panel.</p>
 
         <div class="faq-list">
           <details>
             <summary>Is this an official Better Auth product?</summary>
             <div class="faq-body">
-              <p>No. Better Auth Admin is an independent open source community project and is not affiliated with Better Auth.</p>
+              <p>No. Better Auth Panel is an independent open source community project and is not affiliated with Better Auth.</p>
             </div>
           </details>
 
@@ -117,14 +119,14 @@
           <details>
             <summary>How do I upgrade from 0.1?</summary>
             <div class="faq-body">
-              <p>Update Better Auth to 1.7 or later, add <code>adminDashboard()</code> to your Better Auth plugins, open <code>/api/auth/dashboard</code> instead of <code>/admin</code>, and remove the deprecated <code>betterAuthAdmin()</code> Express adapter. See the <a href="../upgrade/">upgrade guide</a>.</p>
+              <p>Update Better Auth to 1.7 or later, add <code>adminPanel()</code> to your Better Auth plugins, open <code>/api/auth/dashboard</code> instead of <code>/admin</code>, and remove the deprecated <code>betterAuthAdmin()</code> Express adapter. See the <a href="../upgrade/">upgrade guide</a>.</p>
             </div>
           </details>
         </div>
       </article>
 
       <nav class="docs-pager" aria-label="Documentation pages">
-        <a class="docs-pager-link" href="../upgrade/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Upgrade from 0.1</span></a>
+        <a class="docs-pager-link" href="../upgrade-from-better-auth-admin/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Upgrade from better-auth-admin</span></a>
         <div class="docs-pager-empty" aria-hidden="true"></div>
       </nav>
     </main>
@@ -140,7 +142,7 @@
       <div class="footer-links">
         <a href="../../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

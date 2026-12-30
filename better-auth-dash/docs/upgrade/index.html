@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Upgrade from 0.1: Better Auth Admin</title>
+<title>Upgrade from 0.1: Better Auth Panel</title>
 <meta name="description" content="How to upgrade from the 0.1 Express adapter to the Better Auth plugin.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Upgrade from 0.1: Better Auth Admin">
+<meta property="og:title" content="Upgrade from 0.1: Better Auth Panel">
 <meta property="og:description" content="How to upgrade from the 0.1 Express adapter to the Better Auth plugin.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/docs/upgrade/">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/upgrade/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/upgrade/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/upgrade/">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -62,10 +62,12 @@
       <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../actions/">Custom actions</a></li>
         <li><a href="../access/">Access and security</a></li>
         <li><a href="../audit-log/">Audit log</a></li>
         <li><a href="../analytics/">Analytics</a></li>
         <li><a href="../upgrade/" aria-current="page">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
         <li><a href="../questions/">Questions</a></li>
       </ul>
     </nav>
@@ -79,7 +81,7 @@
     <a class="docs-md-link" href="index.md">View as Markdown</a>
   </div>
 </header>
-<ol><li>Update Better Auth to 1.7 or later.</li><li>Add <code>adminDashboard()</code> to your Better Auth plugins.</li><li>Open <code>/api/auth/dashboard</code> instead of <code>/admin</code>.</li><li>Remove <code>betterAuthAdmin()</code> from your Express app.</li></ol>
+<ol><li>Update Better Auth to 1.7 or later.</li><li>Add <code>adminPanel()</code> to your Better Auth plugins.</li><li>Open <code>/api/auth/dashboard</code> instead of <code>/admin</code>.</li><li>Remove <code>betterAuthAdmin()</code> from your Express app.</li></ol>
 <p><code>betterAuthAdmin()</code> is deprecated but still serves user management at <code>/admin</code>. Without the plugin, organization pages show setup instructions, search covers email only, and the &quot;active&quot; filter and count are not available.</p>
       </article>
 
@@ -89,7 +91,7 @@
 
       <nav class="docs-pager" aria-label="Documentation pages">
         <a class="docs-pager-link" href="../analytics/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Analytics</span></a>
-        <a class="docs-pager-link is-next" href="../questions/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Questions</span></a>
+        <a class="docs-pager-link is-next" href="../upgrade-from-better-auth-admin/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Upgrade from better-auth-admin</span></a>
       </nav>
     </main>
 
@@ -103,7 +105,7 @@
       <div class="footer-links">
         <a href="../../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit log: Better Auth Admin</title>
+<title>Audit log: Better Auth Panel</title>
 <meta name="description" content="Opt-in audit log for admin actions and user account events in your own database.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Audit log: Better Auth Admin">
+<meta property="og:title" content="Audit log: Better Auth Panel">
 <meta property="og:description" content="Opt-in audit log for admin actions and user account events in your own database.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/docs/audit-log/">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/audit-log/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/audit-log/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/audit-log/">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -62,10 +62,12 @@
       <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../actions/">Custom actions</a></li>
         <li><a href="../access/">Access and security</a></li>
         <li><a href="../audit-log/" aria-current="page">Audit log</a></li>
         <li><a href="../analytics/">Analytics</a></li>
         <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
         <li><a href="../questions/">Questions</a></li>
       </ul>
     </nav>
@@ -79,12 +81,12 @@
     <a class="docs-md-link" href="index.md">View as Markdown</a>
   </div>
 </header>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminDashboard</span>({ auditLog: <span class="syn-kw">true</span> });</code></pre></div>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminPanel</span>({ auditLog: <span class="syn-kw">true</span> });</code></pre></div>
 <p>This adds one table, <code>adminAuditLog</code>. Create it before you deploy:</p>
 <div class="code-panel"><div class="code-panel-bar"><span class="code-filename">bash</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2">npx auth@latest migrate    <span class="syn-cm"># built-in database adapter</span>
 npx auth@latest generate   <span class="syn-cm"># Drizzle and Prisma: then run your own migration</span></code></pre></div>
 <p>Every change that a dashboard admin makes through the admin plugin or this dashboard is recorded: who, what, to whom, when, from which IP address, and whether it worked. Admins see it on the Audit Log page and on each user and organization, and can export it as CSV.</p>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-3">Copy</button></div><pre><code id="code-3"><span class="syn-fn">adminDashboard</span>({
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-3">Copy</button></div><pre><code id="code-3"><span class="syn-fn">adminPanel</span>({
   auditLog: {
     retentionDays: <span class="syn-num">365</span>,
     viewerRoles: [<span class="syn-str">&quot;admin&quot;</span>, <span class="syn-str">&quot;auditor&quot;</span>],
@@ -92,9 +94,9 @@ npx auth@latest generate   <span class="syn-cm"># Drizzle and Prisma: then run y
 });</code></pre></div>
 <div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>true</code></td><td>Turn the log on or off, for example per environment.</td></tr><tr><td><code>ignoreErrors</code></td><td><code>true</code></td><td>If an entry cannot be written, log an error on the server and let the action continue. Set to <code>false</code> to reject the action instead.</td></tr><tr><td><code>retentionDays</code></td><td>none</td><td>Hide older entries and delete them over time. By default, entries are kept forever.</td></tr><tr><td><code>viewerRoles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Roles that can read and export the log. They also need dashboard access.</td></tr><tr><td><code>accountEvents</code></td><td><code>false</code></td><td>Also record <a href="#account-events">account events</a>.</td></tr></tbody></table></div>
 <p>Good to know:</p>
-<ul><li>Passwords, session tokens and the values of changed profile fields are never stored.</li><li>Entries contain email addresses, IP addresses and ban reasons, and stay after a user is deleted. Set <code>retentionDays</code> if your privacy rules require it.</li><li>The IP address comes from the headers of your proxy, as in the rest of Better Auth. If it is missing, check <a href="https://better-auth.com/docs/reference/options"><code>advanced.ipAddress</code></a>.</li><li>Not recorded: what an admin does in your app while impersonating a user, except for account events, and server code that calls <code>auth.api</code> without a session.</li><li>Anyone with direct access to your database can change entries.</li></ul>
+<ul><li>Passwords, session tokens and the values of changed profile fields are never stored. For <a href="../actions/#audit-log">custom actions</a>, only the action ID and filled-in field names are stored unless a field sets <code>audit: true</code>.</li><li>Entries contain email addresses, IP addresses and ban reasons, and stay after a user is deleted. Set <code>retentionDays</code> if your privacy rules require it.</li><li>The IP address comes from the headers of your proxy, as in the rest of Better Auth. If it is missing, check <a href="https://better-auth.com/docs/reference/options"><code>advanced.ipAddress</code></a>.</li><li>Not recorded: what an admin does in your app while impersonating a user, except for account events, and server code that calls <code>auth.api</code> without a session.</li><li>Anyone with direct access to your database can change entries.</li></ul>
 <h2 id="account-events">Account events</h2>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-4">Copy</button></div><pre><code id="code-4"><span class="syn-fn">adminDashboard</span>({ auditLog: { accountEvents: <span class="syn-kw">true</span> } });</code></pre></div>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-4">Copy</button></div><pre><code id="code-4"><span class="syn-fn">adminPanel</span>({ auditLog: { accountEvents: <span class="syn-kw">true</span> } });</code></pre></div>
 <p>This also records what happens to every user's account:</p>
 <ul><li>sign-ups, completed sign-ins and failed sign-ins</li><li>password changes and resets, email changes, and deleted accounts</li><li>linked sign-in methods, two-factor authentication and passkeys</li></ul>
 <p>Admins see the events on the Audit Log page and in the history of each user. The overview warns about accounts with at least 10 failed sign-ins in 24 hours.</p>
@@ -128,7 +130,7 @@ npx auth@latest generate   <span class="syn-cm"># Drizzle and Prisma: then run y
       <div class="footer-links">
         <a href="../../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

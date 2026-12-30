@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://better-auth-admin.bythanh.dev/sitemap.xml
+Sitemap: https://better-auth-panel.bythanh.dev/sitemap.xml

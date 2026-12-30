@@ -3,7 +3,7 @@
 ## Options
 
 ```ts
-adminDashboard({
+adminPanel({
   title: "Acme Admin",
   loginUrl: "/login",
   organizationManagerRoles: ["admin"],
@@ -12,7 +12,7 @@ adminDashboard({
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `title` | `"Better Auth Admin"` | Name shown in the dashboard. |
+| `title` | `"Better Auth Panel"` | Name shown in the dashboard. |
 | `theme` | none | Logo, colors and shape. See [Theme](#theme). |
 | `loginUrl` | none | Your login page. Visitors without a session go there with a `callbackURL` query parameter. By default, the dashboard shows an email and password form. |
 | `organizationManagerRoles` | `["admin"]` | Roles that can change any organization. Other dashboard admins can only view them. |
@@ -21,13 +21,14 @@ adminDashboard({
 | `auditLog` | `false` | Records what admins do, and optionally sign-ins and other account events. See [Audit log](../audit-log/index.md). |
 | `analytics` | `false` | Counts sign-ins, active users and countries. See [Analytics](../analytics/index.md). |
 | `editableFields` | none | Additional fields with `input: false` that admins may change. See [Additional fields](#additional-fields). |
+| `actions` | none | Custom actions on users and organizations, made with `userAction()` and `organizationAction()`. See [Custom actions](../actions/index.md). |
 
 Set `loginUrl` if your admins use social login, passkeys or two-factor authentication. The built-in form only supports email and password.
 
 ## Theme
 
 ```ts
-adminDashboard({
+adminPanel({
   title: "Acme Admin",
   theme: {
     accent: "#7c3aed",
@@ -54,7 +55,7 @@ If your app defines `additionalFields` on users, organizations, members or teams
 Fields with `input: false` are read-only by default. To let admins change specific ones in the dashboard, list them in `editableFields`:
 
 ```ts
-adminDashboard({
+adminPanel({
   editableFields: {
     user: ["plan", "credits"],
     organization: ["seats"],

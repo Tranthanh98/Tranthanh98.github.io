@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Configuration: Better Auth Admin</title>
-<meta name="description" content="Plugin options, theming and additionalFields configuration for Better Auth Admin.">
+<title>Configuration: Better Auth Panel</title>
+<meta name="description" content="Plugin options, theming and additionalFields configuration for Better Auth Panel.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Configuration: Better Auth Admin">
-<meta property="og:description" content="Plugin options, theming and additionalFields configuration for Better Auth Admin.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/docs/configuration/">
+<meta property="og:title" content="Configuration: Better Auth Panel">
+<meta property="og:description" content="Plugin options, theming and additionalFields configuration for Better Auth Panel.">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/configuration/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/configuration/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/configuration/">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -62,10 +62,12 @@
       <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="../configuration/" aria-current="page">Configuration</a></li>
+        <li><a href="../actions/">Custom actions</a></li>
         <li><a href="../access/">Access and security</a></li>
         <li><a href="../audit-log/">Audit log</a></li>
         <li><a href="../analytics/">Analytics</a></li>
         <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
         <li><a href="../questions/">Questions</a></li>
       </ul>
     </nav>
@@ -80,15 +82,15 @@
   </div>
 </header>
 <h2 id="options">Options</h2>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminDashboard</span>({
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-fn">adminPanel</span>({
   title: <span class="syn-str">&quot;Acme Admin&quot;</span>,
   loginUrl: <span class="syn-str">&quot;/login&quot;</span>,
   organizationManagerRoles: [<span class="syn-str">&quot;admin&quot;</span>],
 });</code></pre></div>
-<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>&quot;Better Auth Admin&quot;</code></td><td>Name shown in the dashboard.</td></tr><tr><td><code>theme</code></td><td>none</td><td>Logo, colors and shape. See <a href="#theme">Theme</a>.</td></tr><tr><td><code>loginUrl</code></td><td>none</td><td>Your login page. Visitors without a session go there with a <code>callbackURL</code> query parameter. By default, the dashboard shows an email and password form.</td></tr><tr><td><code>organizationManagerRoles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Roles that can change any organization. Other dashboard admins can only view them.</td></tr><tr><td><code>firstAdminSetup</code></td><td><code>true</code></td><td>While there is no admin, a signed-in user can become the first one with a code from the server's log.</td></tr><tr><td><code>protectHigherRoles</code></td><td><code>true</code></td><td>Admins cannot act on users who can do more than they can. See <a href="../access/#limited-roles">Limited roles</a>.</td></tr><tr><td><code>auditLog</code></td><td><code>false</code></td><td>Records what admins do, and optionally sign-ins and other account events. See <a href="../audit-log/">Audit log</a>.</td></tr><tr><td><code>analytics</code></td><td><code>false</code></td><td>Counts sign-ins, active users and countries. See <a href="../analytics/">Analytics</a>.</td></tr><tr><td><code>editableFields</code></td><td>none</td><td>Additional fields with <code>input: false</code> that admins may change. See <a href="#additional-fields">Additional fields</a>.</td></tr></tbody></table></div>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>&quot;Better Auth Panel&quot;</code></td><td>Name shown in the dashboard.</td></tr><tr><td><code>theme</code></td><td>none</td><td>Logo, colors and shape. See <a href="#theme">Theme</a>.</td></tr><tr><td><code>loginUrl</code></td><td>none</td><td>Your login page. Visitors without a session go there with a <code>callbackURL</code> query parameter. By default, the dashboard shows an email and password form.</td></tr><tr><td><code>organizationManagerRoles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Roles that can change any organization. Other dashboard admins can only view them.</td></tr><tr><td><code>firstAdminSetup</code></td><td><code>true</code></td><td>While there is no admin, a signed-in user can become the first one with a code from the server's log.</td></tr><tr><td><code>protectHigherRoles</code></td><td><code>true</code></td><td>Admins cannot act on users who can do more than they can. See <a href="../access/#limited-roles">Limited roles</a>.</td></tr><tr><td><code>auditLog</code></td><td><code>false</code></td><td>Records what admins do, and optionally sign-ins and other account events. See <a href="../audit-log/">Audit log</a>.</td></tr><tr><td><code>analytics</code></td><td><code>false</code></td><td>Counts sign-ins, active users and countries. See <a href="../analytics/">Analytics</a>.</td></tr><tr><td><code>editableFields</code></td><td>none</td><td>Additional fields with <code>input: false</code> that admins may change. See <a href="#additional-fields">Additional fields</a>.</td></tr><tr><td><code>actions</code></td><td>none</td><td>Custom actions on users and organizations, made with <code>userAction()</code> and <code>organizationAction()</code>. See <a href="../actions/">Custom actions</a>.</td></tr></tbody></table></div>
 <p>Set <code>loginUrl</code> if your admins use social login, passkeys or two-factor authentication. The built-in form only supports email and password.</p>
 <h2 id="theme">Theme</h2>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-fn">adminDashboard</span>({
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-fn">adminPanel</span>({
   title: <span class="syn-str">&quot;Acme Admin&quot;</span>,
   theme: {
     accent: <span class="syn-str">&quot;#7c3aed&quot;</span>,
@@ -102,7 +104,7 @@
 <h2 id="additional-fields">Additional fields</h2>
 <p>If your app defines <code>additionalFields</code> on users, organizations, members or teams, the dashboard shows them on the user, organization and team pages, on member rows and in the forms for new users, organizations and teams.</p>
 <p>Fields with <code>input: false</code> are read-only by default. To let admins change specific ones in the dashboard, list them in <code>editableFields</code>:</p>
-<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-3">Copy</button></div><pre><code id="code-3"><span class="syn-fn">adminDashboard</span>({
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-3">Copy</button></div><pre><code id="code-3"><span class="syn-fn">adminPanel</span>({
   editableFields: {
     user: [<span class="syn-str">&quot;plan&quot;</span>, <span class="syn-str">&quot;credits&quot;</span>],
     organization: [<span class="syn-str">&quot;seats&quot;</span>],
@@ -120,7 +122,7 @@
 
       <nav class="docs-pager" aria-label="Documentation pages">
         <a class="docs-pager-link" href="../"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Overview</span></a>
-        <a class="docs-pager-link is-next" href="../access/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Access and security</span></a>
+        <a class="docs-pager-link is-next" href="../actions/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Custom actions</span></a>
       </nav>
     </main>
 
@@ -141,7 +143,7 @@
       <div class="footer-links">
         <a href="../../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

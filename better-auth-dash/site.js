@@ -293,7 +293,7 @@
       if (state.isCustomAccent) lines.push(`    accent: "${state.accent.toLowerCase()}",`);
       if (state.radius !== 0) lines.push(`    radius: ${state.radius},`);
       lines.push(`    defaultMode: "${state.defaultMode}",`);
-      codeOut.textContent = `adminDashboard({\n  theme: {\n${lines.join("\n")}\n  },\n});`;
+      codeOut.textContent = `adminPanel({\n  theme: {\n${lines.join("\n")}\n  },\n});`;
     }
 
     swatches.forEach((btn) => {

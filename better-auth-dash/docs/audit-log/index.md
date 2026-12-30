@@ -1,7 +1,7 @@
 # Audit log
 
 ```ts
-adminDashboard({ auditLog: true });
+adminPanel({ auditLog: true });
 ```
 
 This adds one table, `adminAuditLog`. Create it before you deploy:
@@ -14,7 +14,7 @@ npx auth@latest generate   # Drizzle and Prisma: then run your own migration
 Every change that a dashboard admin makes through the admin plugin or this dashboard is recorded: who, what, to whom, when, from which IP address, and whether it worked. Admins see it on the Audit Log page and on each user and organization, and can export it as CSV.
 
 ```ts
-adminDashboard({
+adminPanel({
   auditLog: {
     retentionDays: 365,
     viewerRoles: ["admin", "auditor"],
@@ -32,7 +32,7 @@ adminDashboard({
 
 Good to know:
 
-- Passwords, session tokens and the values of changed profile fields are never stored.
+- Passwords, session tokens and the values of changed profile fields are never stored. For [custom actions](../actions/index.md#audit-log), only the action ID and filled-in field names are stored unless a field sets `audit: true`.
 - Entries contain email addresses, IP addresses and ban reasons, and stay after a user is deleted. Set `retentionDays` if your privacy rules require it.
 - The IP address comes from the headers of your proxy, as in the rest of Better Auth. If it is missing, check [`advanced.ipAddress`](https://better-auth.com/docs/reference/options).
 - Not recorded: what an admin does in your app while impersonating a user, except for account events, and server code that calls `auth.api` without a session.
@@ -41,7 +41,7 @@ Good to know:
 ## Account events
 
 ```ts
-adminDashboard({ auditLog: { accountEvents: true } });
+adminPanel({ auditLog: { accountEvents: true } });
 ```
 
 This also records what happens to every user's account:

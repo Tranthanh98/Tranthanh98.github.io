@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Access and security: Better Auth Admin</title>
+<title>Access and security: Better Auth Panel</title>
 <meta name="description" content="First admin setup, limited dashboard roles, sign-in security and the security model.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Access and security: Better Auth Admin">
+<meta property="og:title" content="Access and security: Better Auth Panel">
 <meta property="og:description" content="First admin setup, limited dashboard roles, sign-in security and the security model.">
-<meta property="og:image" content="https://better-auth-admin.bythanh.dev/og.png">
-<meta property="og:url" content="https://better-auth-admin.bythanh.dev/docs/access/">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/access/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://better-auth-admin.bythanh.dev/docs/access/">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/access/">
 <link rel="alternate" type="text/markdown" href="index.md">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
@@ -31,7 +31,7 @@
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
@@ -62,10 +62,12 @@
       <ul>
         <li><a href="../">Overview</a></li>
         <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../actions/">Custom actions</a></li>
         <li><a href="../access/" aria-current="page">Access and security</a></li>
         <li><a href="../audit-log/">Audit log</a></li>
         <li><a href="../analytics/">Analytics</a></li>
         <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
         <li><a href="../questions/">Questions</a></li>
       </ul>
     </nav>
@@ -106,14 +108,14 @@
 <div class="docs-table-wrap"><table><thead><tr><th>Permission</th><th>Allows</th></tr></thead><tbody><tr><td><code>user: list</code></td><td>Overview, user list, CSV export of users, user pages, and the names and emails of organization members and invitations. Every dashboard role needs it</td></tr><tr><td><code>user: create</code>, <code>update</code>, <code>ban</code>, <code>delete</code>, <code>impersonate</code>, <code>set-password</code></td><td>The button of the same name. <code>ban</code> includes unbanning; bulk actions use the same permissions</td></tr><tr><td><code>user: set-role</code>, <code>set-email</code></td><td>Those fields when editing a user. <code>set-email</code> also needs <code>update</code></td></tr><tr><td><code>session: list</code>, <code>revoke</code></td><td>See sessions, and sign users out</td></tr></tbody></table></div>
 <p>By itself, Better Auth checks what an admin may do, but mostly not to whom: a role with <code>set-password</code> could set the password of a full admin and sign in as them. This plugin therefore adds a rule, also for requests that go straight to the admin plugin:</p>
 <ul><li>Admins cannot act on a user who has a permission that they lack, or see that user's sessions.</li><li>Admins cannot assign a role with a permission that they lack, not even to themselves.</li></ul>
-<p>Admins with equal permissions can manage each other. Users in <code>adminUserIds</code> rank above every role. Permissions that you add to your own access control count too, except those that every new user has. The rule does not cover server code that calls <code>auth.api</code> without a session, or your own endpoints. <code>protectHigherRoles: false</code> turns it off.</p>
+<p>Admins with equal permissions can manage each other. Users in <code>adminUserIds</code> rank above every role. Permissions that you add to your own access control count too, except those that every new user has, and so do <a href="../actions/#permissions">custom actions</a>. The rule does not cover server code that calls <code>auth.api</code> without a session, or your own endpoints. <code>protectHigherRoles: false</code> turns it off.</p>
 <h2 id="sign-in-security">Sign-in security</h2>
 <p>If your app uses the <code>twoFactor()</code> or <code>passkey()</code> plugin of Better Auth, the user page shows whether two-factor authentication is on and lists the user's passkeys. There is nothing to configure. Admins can:</p>
 <ul><li><strong>Turn off two-factor authentication</strong> for a user who lost their phone. This deletes the secret and the backup codes. Make sure that the request really comes from the user.</li><li><strong>Unlock</strong> a user who entered too many wrong codes.</li><li><strong>Delete a passkey</strong>, for example of a lost device.</li></ul>
 <p>Good to know:</p>
 <ul><li>These actions need the <code>set-password</code> permission for users, because they are equally powerful. Roles without it only see the status.</li><li>Admins cannot use them on their own account. They change it in your app, which asks for their password.</li><li>The user is not told. Send them an email if your policy requires it.</li><li>Turning off two-factor authentication also forgets the user's trusted devices. This is not possible if your app keeps verification values only in secondary storage or stores them hashed. If the user turns it on again, devices that they trusted before then skip the second step until that trust ends, after 30 days by default.</li></ul>
 <h2 id="security-model">Security model</h2>
-<ul><li>Access follows the admin plugin: users with a role in <code>adminRoles</code>, or listed in <code>adminUserIds</code>.</li><li>While the app has no admin, anyone who can read the server's log can become the first one. See <a href="#create-the-first-admin">Create the first admin</a>. Banned admins count, and <code>adminUserIds</code> turns it off.</li><li>The server checks the user's current role in the database on every dashboard request. Removing a role takes effect immediately.</li><li>The user list also needs the <code>user: [&quot;list&quot;]</code> permission from the admin plugin. Without it, organization pages show members by ID and hide invited emails.</li><li>Admins cannot act on users who can do more than they can. See <a href="#limited-roles">Limited roles</a>.</li><li>Organization changes need a role in <code>organizationManagerRoles</code>, or an ID in <code>adminUserIds</code>.</li><li>Your <code>organizationHooks</code> and organization limits still apply. If the admin is not a member, hooks that expect a <code>member</code> receive a temporary one with the owner role.</li><li>The overview, including analytics, also needs the <code>user: [&quot;list&quot;]</code> permission.</li><li>The last owner of an organization cannot be removed or demoted.</li><li>The page is public, but contains no user data. It cannot be embedded in a frame and only runs its own scripts.</li></ul>
+<ul><li>Access follows the admin plugin: users with a role in <code>adminRoles</code>, or listed in <code>adminUserIds</code>.</li><li>While the app has no admin, anyone who can read the server's log can become the first one. See <a href="#create-the-first-admin">Create the first admin</a>. Banned admins count, and <code>adminUserIds</code> turns it off.</li><li>The server checks the user's current role in the database on every dashboard request. Removing a role takes effect immediately.</li><li>The user list also needs the <code>user: [&quot;list&quot;]</code> permission from the admin plugin. Without it, organization pages show members by ID and hide invited emails.</li><li>Admins cannot act on users who can do more than they can. See <a href="#limited-roles">Limited roles</a>.</li><li>Organization changes need a role in <code>organizationManagerRoles</code>, or an ID in <code>adminUserIds</code>. <a href="../actions/#permissions">Custom actions</a> on organizations use their own <code>roles</code> option instead.</li><li>Your <code>organizationHooks</code> and organization limits still apply. If the admin is not a member, hooks that expect a <code>member</code> receive a temporary one with the owner role.</li><li>The overview, including analytics, also needs the <code>user: [&quot;list&quot;]</code> permission.</li><li>The last owner of an organization cannot be removed or demoted.</li><li>The page is public, but contains no user data. It cannot be embedded in a frame and only runs its own scripts.</li></ul>
       </article>
 
       <div class="docs-meta">
@@ -121,7 +123,7 @@
       </div>
 
       <nav class="docs-pager" aria-label="Documentation pages">
-        <a class="docs-pager-link" href="../configuration/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Configuration</span></a>
+        <a class="docs-pager-link" href="../actions/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Custom actions</span></a>
         <a class="docs-pager-link is-next" href="../audit-log/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Audit log</span></a>
       </nav>
     </main>
@@ -144,7 +146,7 @@
       <div class="footer-links">
         <a href="../../docs/">Docs</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>

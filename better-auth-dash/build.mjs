@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SITE_ORIGIN = "https://better-auth-admin.bythanh.dev";
+const SITE_ORIGIN = "https://better-auth-panel.bythanh.dev";
 const REPO_URL = "https://github.com/Tranthanh98/better-auth-dashboard";
 const DEFAULT_DOCS_SRC = path.resolve(__dirname, "../../better-auth-dashboard/docs");
 const docsSrcDir = path.resolve(process.argv[2] || process.env.DOCS_SRC || DEFAULT_DOCS_SRC);
@@ -29,14 +29,21 @@ const DOCS_PAGES = [
     slug: "",
     file: null,
     navTitle: "Overview",
-    description: "Guides and reference for setting up and configuring Better Auth Admin.",
+    description: "Guides and reference for setting up and configuring Better Auth Panel.",
   },
   {
     slug: "configuration",
     file: "configuration.md",
     navTitle: "Configuration",
-    description: "Plugin options, theming and additionalFields configuration for Better Auth Admin.",
+    description: "Plugin options, theming and additionalFields configuration for Better Auth Panel.",
     editPath: "docs/configuration.md",
+  },
+  {
+    slug: "actions",
+    file: "actions.md",
+    navTitle: "Custom actions",
+    description: "Add custom buttons and server-side actions to user and organization pages in Better Auth Panel.",
+    editPath: "docs/actions.md",
   },
   {
     slug: "access",
@@ -67,10 +74,17 @@ const DOCS_PAGES = [
     editPath: "docs/upgrade-from-0.1.md",
   },
   {
+    slug: "upgrade-from-better-auth-admin",
+    file: "upgrade-from-better-auth-admin.md",
+    navTitle: "Upgrade from better-auth-admin",
+    description: "How to switch from better-auth-admin to better-auth-panel with no database migration or URL changes.",
+    editPath: "docs/upgrade-from-better-auth-admin.md",
+  },
+  {
     slug: "questions",
     file: null,
     navTitle: "Questions",
-    description: "Answers to common questions about Better Auth Admin.",
+    description: "Answers to common questions about Better Auth Panel.",
   },
 ];
 
@@ -90,13 +104,7 @@ const SITEMAP_PATHS = [
   "/install/",
   "/features/",
   "/customize/",
-  "/docs/",
-  "/docs/configuration/",
-  "/docs/access/",
-  "/docs/audit-log/",
-  "/docs/analytics/",
-  "/docs/upgrade/",
-  "/docs/questions/",
+  ...DOCS_PAGES.map((p) => (p.slug ? `/docs/${p.slug}/` : "/docs/")),
 ];
 
 const MD_FILE_TO_SLUG = new Map(
@@ -132,7 +140,7 @@ function renderHeader(rootRel, activeTab) {
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
         </span>
-        <span>Better Auth Admin</span>
+        <span>Better Auth Panel</span>
       </a>
       <div class="header-actions">
         <a class="icon-btn" href="${REPO_URL}">
@@ -161,7 +169,7 @@ function renderFooter(rootRel) {
       <div class="footer-links">
         <a href="${docsHref}">Docs</a>
         <a href="${REPO_URL}">GitHub</a>
-        <a href="https://www.npmjs.com/package/better-auth-admin">npm</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
         <a href="${REPO_URL}/blob/master/CHANGELOG.md">Changelog</a>
         <a href="${REPO_URL}/blob/master/ROADMAP.md">Roadmap</a>
         <a href="${REPO_URL}/blob/master/CONTRIBUTING.md">Contributing</a>
@@ -461,6 +469,24 @@ function highlightCode(code, lang) {
     return out + escapeHtml(code.slice(last));
   }
 
+  if (lang === "diff") {
+    return code
+      .split("\n")
+      .map((line) => {
+        if (line.startsWith("+") && !line.startsWith("+++")) {
+          return `<span class="syn-add">${escapeHtml(line)}</span>`;
+        }
+        if (line.startsWith("-") && !line.startsWith("---")) {
+          return `<span class="syn-del">${escapeHtml(line)}</span>`;
+        }
+        if (line.startsWith("@@") || line.startsWith("+++") || line.startsWith("---")) {
+          return `<span class="syn-cm">${escapeHtml(line)}</span>`;
+        }
+        return escapeHtml(line);
+      })
+      .join("\n");
+  }
+
   return escapeHtml(code);
 }
 
@@ -517,7 +543,7 @@ function parseMarkdown(markdown, currentSlug, sourceName) {
 
     if (line.startsWith("```")) {
       const lang = line.slice(3).trim();
-      if (!/^(?:ts|js|bash|sh|sql)?$/.test(lang)) {
+      if (!/^(?:ts|js|bash|sh|sql|diff)?$/.test(lang)) {
         throw new Error(`${sourceName}:${lineNo}: Unsupported code fence language "${lang}"`);
       }
       const codeLines = [];
@@ -664,7 +690,7 @@ function renderMarkdownDocPage({ page, index, parsed }) {
   const rootRel = "../../";
   const docsRel = "../";
   const canonicalPath = `/docs/${page.slug}/`;
-  const pageTitle = `${parsed.title}: Better Auth Admin`;
+  const pageTitle = `${parsed.title}: Better Auth Panel`;
 
   const tocHtml =
     parsed.headings.length > 0
@@ -770,13 +796,13 @@ function renderLlmsTxt(mdPages) {
     .map(({ page }) => `- [${page.navTitle}](${SITE_ORIGIN}/docs/${page.slug}/index.md): ${page.description}`)
     .join("\n");
 
-  return `# Better Auth Admin
+  return `# Better Auth Panel
 
-> The admin dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, audit logs and analytics inside your own app at \`/api/auth/dashboard\`, with no extra server.
+> The open-source admin panel and dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, custom actions, audit logs and analytics inside your own app at \`/api/auth/dashboard\`, with no extra server.
 
 ## Setup
 
-- [Agent setup guide](${SITE_ORIGIN}/agent-setup.md): Step-by-step instructions for coding agents to install and configure Better Auth Admin in an existing Better Auth project.
+- [Agent setup guide](${SITE_ORIGIN}/agent-setup.md): Step-by-step instructions for coding agents to install and configure Better Auth Panel in an existing Better Auth project.
 
 ## Docs
 
@@ -785,7 +811,7 @@ ${docLines}
 ## Links
 
 - [GitHub](${REPO_URL}): Source code, issue tracker and releases.
-- [npm](https://www.npmjs.com/package/better-auth-admin): Published package for Better Auth Admin.
+- [npm](https://www.npmjs.com/package/better-auth-panel): Published package for Better Auth Panel.
 - [Changelog](${REPO_URL}/blob/master/CHANGELOG.md): Release notes and version history.
 `;
 }
