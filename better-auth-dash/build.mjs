@@ -817,6 +817,7 @@ ${docLines}
 
 ## Links
 
+- [Live demo](${SITE_ORIGIN}/demo/): Interactive admin panel running in the browser with sample data.
 - [GitHub](${REPO_URL}): Source code, issue tracker and releases.
 - [npm](https://www.npmjs.com/package/better-auth-panel): Published package for Better Auth Panel.
 - [Changelog](${REPO_URL}/blob/master/CHANGELOG.md): Release notes and version history.

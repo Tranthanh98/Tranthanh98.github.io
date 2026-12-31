@@ -19,6 +19,7 @@
 
 ## Links
 
+- [Live demo](https://better-auth-panel.bythanh.dev/demo/): Interactive admin panel running in the browser with sample data.
 - [GitHub](https://github.com/Tranthanh98/better-auth-dashboard): Source code, issue tracker and releases.
 - [npm](https://www.npmjs.com/package/better-auth-panel): Published package for Better Auth Panel.
 - [Changelog](https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md): Release notes and version history.
