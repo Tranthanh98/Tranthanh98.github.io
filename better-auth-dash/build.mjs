@@ -46,6 +46,13 @@ const DOCS_PAGES = [
     editPath: "docs/actions.md",
   },
   {
+    slug: "pages",
+    file: "pages.md",
+    navTitle: "Custom pages",
+    description: "Add your own data pages and menu links to Better Auth Panel with one server function.",
+    editPath: "docs/pages.md",
+  },
+  {
     slug: "access",
     file: "access.md",
     navTitle: "Access and security",
@@ -798,7 +805,7 @@ function renderLlmsTxt(mdPages) {
 
   return `# Better Auth Panel
 
-> The open-source admin panel and dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, custom actions, audit logs and analytics inside your own app at \`/api/auth/dashboard\`, with no extra server.
+> The open-source admin panel and dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, custom actions, custom pages, audit logs and analytics inside your own app at \`/api/auth/dashboard\`, with no extra server.
 
 ## Setup
 

@@ -63,6 +63,7 @@
         <li><a href="../">Overview</a></li>
         <li><a href="../configuration/">Configuration</a></li>
         <li><a href="../actions/">Custom actions</a></li>
+        <li><a href="../pages/">Custom pages</a></li>
         <li><a href="../access/" aria-current="page">Access and security</a></li>
         <li><a href="../audit-log/">Audit log</a></li>
         <li><a href="../analytics/">Analytics</a></li>
@@ -105,10 +106,10 @@
   },
   adminRoles: [<span class="syn-str">&quot;admin&quot;</span>, <span class="syn-str">&quot;support&quot;</span>], <span class="syn-cm">// who can open the dashboard</span>
 });</code></pre></div>
-<div class="docs-table-wrap"><table><thead><tr><th>Permission</th><th>Allows</th></tr></thead><tbody><tr><td><code>user: list</code></td><td>Overview, user list, CSV export of users, user pages, and the names and emails of organization members and invitations. Every dashboard role needs it</td></tr><tr><td><code>user: create</code>, <code>update</code>, <code>ban</code>, <code>delete</code>, <code>impersonate</code>, <code>set-password</code></td><td>The button of the same name. <code>ban</code> includes unbanning; bulk actions use the same permissions</td></tr><tr><td><code>user: set-role</code>, <code>set-email</code></td><td>Those fields when editing a user. <code>set-email</code> also needs <code>update</code></td></tr><tr><td><code>session: list</code>, <code>revoke</code></td><td>See sessions, and sign users out</td></tr></tbody></table></div>
+<div class="docs-table-wrap"><table><thead><tr><th>Permission</th><th>Allows</th></tr></thead><tbody><tr><td><code>user: list</code></td><td>Overview, user list, CSV export of users, user pages, user links in custom pages, and the names and emails of organization members and invitations. Every dashboard role needs it</td></tr><tr><td><code>user: create</code>, <code>update</code>, <code>ban</code>, <code>delete</code>, <code>impersonate</code>, <code>set-password</code></td><td>The button of the same name. <code>ban</code> includes unbanning; bulk actions use the same permissions</td></tr><tr><td><code>user: set-role</code>, <code>set-email</code></td><td>Those fields when editing a user. <code>set-email</code> also needs <code>update</code></td></tr><tr><td><code>session: list</code>, <code>revoke</code></td><td>See sessions, and sign users out</td></tr></tbody></table></div>
 <p>By itself, Better Auth checks what an admin may do, but mostly not to whom: a role with <code>set-password</code> could set the password of a full admin and sign in as them. This plugin therefore adds a rule, also for requests that go straight to the admin plugin:</p>
 <ul><li>Admins cannot act on a user who has a permission that they lack, or see that user's sessions.</li><li>Admins cannot assign a role with a permission that they lack, not even to themselves.</li></ul>
-<p>Admins with equal permissions can manage each other. Users in <code>adminUserIds</code> rank above every role. Permissions that you add to your own access control count too, except those that every new user has, and so do <a href="../actions/#permissions">custom actions</a>. The rule does not cover server code that calls <code>auth.api</code> without a session, or your own endpoints. <code>protectHigherRoles: false</code> turns it off.</p>
+<p>Admins with equal permissions can manage each other. Users in <code>adminUserIds</code> rank above every role. Permissions that you add to your own access control count too, except those that every new user has, and so do <a href="../actions/#permissions">custom actions</a> and <a href="../pages/#permissions">custom pages</a>. The rule does not cover server code that calls <code>auth.api</code> without a session, or your own endpoints. <code>protectHigherRoles: false</code> turns it off.</p>
 <h2 id="sign-in-security">Sign-in security</h2>
 <p>If your app uses the <code>twoFactor()</code> or <code>passkey()</code> plugin of Better Auth, the user page shows whether two-factor authentication is on and lists the user's passkeys. There is nothing to configure. Admins can:</p>
 <ul><li><strong>Turn off two-factor authentication</strong> for a user who lost their phone. This deletes the secret and the backup codes. Make sure that the request really comes from the user.</li><li><strong>Unlock</strong> a user who entered too many wrong codes.</li><li><strong>Delete a passkey</strong>, for example of a lost device.</li></ul>
@@ -123,7 +124,7 @@
       </div>
 
       <nav class="docs-pager" aria-label="Documentation pages">
-        <a class="docs-pager-link" href="../actions/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Custom actions</span></a>
+        <a class="docs-pager-link" href="../pages/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Custom pages</span></a>
         <a class="docs-pager-link is-next" href="../audit-log/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Audit log</span></a>
       </nav>
     </main>

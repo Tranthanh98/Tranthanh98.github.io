@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom pages and menu links: Better Auth Panel</title>
+<meta name="description" content="Add your own data pages and menu links to Better Auth Panel with one server function.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Custom pages and menu links: Better Auth Panel">
+<meta property="og:description" content="Add your own data pages and menu links to Better Auth Panel with one server function.">
+<meta property="og:image" content="https://better-auth-panel.bythanh.dev/og.png">
+<meta property="og:url" content="https://better-auth-panel.bythanh.dev/docs/pages/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://better-auth-panel.bythanh.dev/docs/pages/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../site.css">
+<script>try{var m=localStorage.getItem("better-auth-admin-site-mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="brand" href="../../">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24"><path class="logo-tile" d="M0 0h64v64H0z"/><circle class="logo-head" cx="32" cy="23.5" r="12"/><path class="logo-body" d="M26 33.5h12l6 19H20z"/></svg>
+        </span>
+        <span>Better Auth Panel</span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/Tranthanh98/better-auth-dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch color mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="btn-label-sm-hide" data-theme-text>Dark</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="../../">Overview</a>
+      <a href="../../install/">Install</a>
+      <a href="../../features/">Features</a>
+      <a href="../../customize/">Customize</a>
+      <a href="../../docs/" aria-current="page">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="docs-layout">
+    <nav class="docs-sidebar" aria-label="Documentation">
+      <div class="docs-sidebar-title">Documentation</div>
+      <ul>
+        <li><a href="../">Overview</a></li>
+        <li><a href="../configuration/">Configuration</a></li>
+        <li><a href="../actions/">Custom actions</a></li>
+        <li><a href="../pages/" aria-current="page">Custom pages</a></li>
+        <li><a href="../access/">Access and security</a></li>
+        <li><a href="../audit-log/">Audit log</a></li>
+        <li><a href="../analytics/">Analytics</a></li>
+        <li><a href="../upgrade/">Upgrade from 0.1</a></li>
+        <li><a href="../upgrade-from-better-auth-admin/">Upgrade from better-auth-admin</a></li>
+        <li><a href="../questions/">Questions</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="docs-main">
+      <article class="docs-article">
+<header class="docs-title-row">
+  <h1 id="custom-pages-and-menu-links">Custom pages and menu links</h1>
+  <div class="docs-md-actions">
+    <button type="button" class="copy-btn" data-copy-url="index.md">Copy as Markdown</button>
+    <a class="docs-md-link" href="index.md">View as Markdown</a>
+  </div>
+</header>
+<p>Add your own pages to the dashboard with figures and a searchable, paginated table — such as payments, credits or support tickets — or add links to other tools and your app's own admin pages. Your <code>load</code> function runs on your server, so it can query your database or billing provider directly.</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-1">Copy</button></div><pre><code id="code-1"><span class="syn-kw">import</span> {
+  adminPanel,
+  customPage,
+  menuLink,
+  type PageResult,
+} <span class="syn-kw">from</span> <span class="syn-str">&quot;better-auth-panel/plugin&quot;</span>;
+<span class="syn-kw">import</span> { desc, ilike, or, sql } <span class="syn-kw">from</span> <span class="syn-str">&quot;drizzle-orm&quot;</span>;
+<span class="syn-kw">import</span> { db, schema } <span class="syn-kw">from</span> <span class="syn-str">&quot;./db&quot;</span>;
+
+<span class="syn-fn">adminPanel</span>({
+  pages: [
+    <span class="syn-fn">customPage</span>({
+      id: <span class="syn-str">&quot;credits&quot;</span>,
+      label: <span class="syn-str">&quot;Credits&quot;</span>,
+      description: <span class="syn-str">&quot;Credit balances for all users.&quot;</span>,
+      roles: [<span class="syn-str">&quot;admin&quot;</span>, <span class="syn-str">&quot;support&quot;</span>],
+      search: <span class="syn-str">&quot;Search by name or email&quot;</span>,
+      columns: {
+        user: <span class="syn-str">&quot;User&quot;</span>,
+        plan: <span class="syn-str">&quot;Plan&quot;</span>,
+        credits: <span class="syn-str">&quot;Credits&quot;</span>,
+        joined: <span class="syn-str">&quot;Joined&quot;</span>,
+      },
+      load: <span class="syn-kw">async</span> ({ search, page, pageSize }): Promise&lt;PageResult&gt; =&gt; {
+        <span class="syn-kw">const</span> pattern = search
+          ? <span class="syn-str">`%${search.replace(/[\\%_]/g, &quot;\\$&amp;&quot;)}%`</span>
+          : <span class="syn-kw">null</span>;
+        <span class="syn-kw">const</span> filter = pattern
+          ? <span class="syn-fn">or</span>(
+              <span class="syn-fn">ilike</span>(schema.user.name, pattern),
+              <span class="syn-fn">ilike</span>(schema.user.email, pattern)
+            )
+          : <span class="syn-kw">undefined</span>;
+        <span class="syn-kw">const</span> [users, [summary]] = <span class="syn-kw">await</span> Promise.<span class="syn-fn">all</span>([
+          db
+            .<span class="syn-fn">select</span>({
+              id: schema.user.id,
+              name: schema.user.name,
+              email: schema.user.email,
+              plan: schema.user.plan,
+              credits: schema.user.credits,
+              createdAt: schema.user.createdAt,
+            })
+            .<span class="syn-kw">from</span>(schema.user)
+            .<span class="syn-fn">where</span>(filter)
+            .<span class="syn-fn">orderBy</span>(<span class="syn-fn">desc</span>(schema.user.credits), <span class="syn-fn">desc</span>(schema.user.createdAt))
+            .<span class="syn-fn">limit</span>(pageSize)
+            .<span class="syn-fn">offset</span>((page - <span class="syn-num">1</span>) * pageSize),
+          db
+            .<span class="syn-fn">select</span>({
+              total: sql&lt;number&gt;<span class="syn-str">`count(*)::int`</span>,
+              totalCredits: sql&lt;number&gt;<span class="syn-str">`coalesce(sum(${schema.user.credits}), 0)::int`</span>,
+            })
+            .<span class="syn-kw">from</span>(schema.user)
+            .<span class="syn-fn">where</span>(filter),
+        ]);
+        <span class="syn-kw">return</span> {
+          stats: [
+            { label: <span class="syn-str">&quot;Total credits&quot;</span>, value: summary?.totalCredits ?? <span class="syn-num">0</span> },
+          ],
+          rows: users.<span class="syn-fn">map</span>((user) =&gt; ({
+            user: { text: user.name || user.email, userId: user.id },
+            plan: user.plan ?? <span class="syn-str">&quot;free&quot;</span>,
+            credits: user.credits ?? <span class="syn-num">0</span>,
+            joined: user.createdAt,
+          })),
+          total: summary?.total ?? <span class="syn-num">0</span>,
+        };
+      },
+    }),
+    <span class="syn-fn">menuLink</span>({
+      label: <span class="syn-str">&quot;Stripe&quot;</span>,
+      href: <span class="syn-str">&quot;https://dashboard.stripe.com&quot;</span>,
+      roles: [<span class="syn-str">&quot;admin&quot;</span>, <span class="syn-str">&quot;support&quot;</span>],
+    }),
+  ],
+});</code></pre></div>
+<p>Entries appear in the menu in the order you list them, after the built-in tabs. Apps that do not set <code>pages</code> see no change and make no extra requests.</p>
+<h2 id="options">Options</h2>
+<h3 id="custompage"><code>customPage()</code></h3>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>required</td><td>Lowercase letters, digits and dashes, unique. Used in <code>/pages/&lt;id&gt;</code>.</td></tr><tr><td><code>label</code></td><td>required</td><td>Text in the menu and title of the page.</td></tr><tr><td><code>description</code></td><td>none</td><td>Text shown below the title.</td></tr><tr><td><code>roles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Dashboard roles that may open it. Users in <code>adminUserIds</code> always may.</td></tr><tr><td><code>search</code></td><td><code>false</code></td><td>Shows a search field. Pass <code>true</code>, or its placeholder text.</td></tr><tr><td><code>columns</code></td><td>none</td><td>Key and heading of each table column, in order.</td></tr><tr><td><code>load</code></td><td>required</td><td>Function that runs on your server when an admin opens or searches the page.</td></tr></tbody></table></div>
+<h3 id="menulink"><code>menuLink()</code></h3>
+<div class="docs-table-wrap"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code></td><td>required</td><td>Text in the menu.</td></tr><tr><td><code>href</code></td><td>required</td><td>An <code>http(s)</code> URL, or a path in your app starting with <code>/</code>.</td></tr><tr><td><code>roles</code></td><td><code>[&quot;admin&quot;]</code></td><td>Dashboard roles that see the link. Users in <code>adminUserIds</code> always see it.</td></tr></tbody></table></div>
+<p>Links to other sites open in a new tab with <code>rel=&quot;noopener noreferrer&quot;</code>. A path starting with <code>/</code> leaves the panel as a normal link.</p>
+<p><code>roles</code> on <code>menuLink()</code> only hides the link in the menu; it does not protect the target page. Always check permissions on the target page itself.</p>
+<p>Invalid definitions stop the server at startup: an invalid or repeated <code>id</code>, an empty <code>label</code>, an unsafe <code>href</code> (such as <code>javascript:</code>, <code>data:</code>, <code>//host</code> or <code>/\host</code>), or an explicit role that cannot open the dashboard.</p>
+<h2 id="what-load-receives-and-returns">What <code>load</code> receives and returns</h2>
+<p><code>load</code> receives <code>{ admin, search, page, pageSize, context }</code>:</p>
+<ul><li><code>admin</code>: <code>{ id, name, email, role }</code> of the admin viewing the page.</li><li><code>search</code>: trimmed search text, at most 200 characters, or <code>&quot;&quot;</code> when empty or when <code>search</code> is off.</li><li><code>page</code>: whole number starting at <code>1</code>.</li><li><code>pageSize</code>: always <code>25</code>.</li><li><code>context</code>: Better Auth's <code>AuthContext</code>, for apps that need <code>context.adapter</code>, <code>context.internalAdapter</code> or <code>context.logger</code>.</li></ul>
+<p>It returns <code>{ stats, rows, total }</code> (all optional) or <code>{ error }</code>:</p>
+<ul><li><code>stats</code>: up to 6 figures <code>{ label, value }</code> where <code>value</code> is a string, number or <code>bigint</code>.</li><li><code>rows</code>: one object per row with the keys of <code>columns</code>. TypeScript reports a wrong column key when <code>load</code>'s return type is inferred. Extra fields are dropped by the server, and more than 100 rows are cut with a warning in the log.</li><li><code>total</code>: total number of matching rows (a whole number <code>&gt;= 0</code>). Without it, pagination is hidden.</li><li><code>{ error }</code>: a message for the admin, shown with a <strong>Try again</strong> button. Any thrown error (including a Better Auth <code>APIError</code>) may contain secrets, so the admin sees <code>&quot;Could not load this page&quot;</code> and the real error goes only to <code>context.logger.error</code>.</li></ul>
+<h3 id="cell-values">Cell values</h3>
+<p>Each cell can be:</p>
+<ul><li>A string, number, <code>bigint</code> (shown as text), boolean (<code>Yes</code> / <code>No</code>), <code>Date</code>, <code>null</code> or <code>undefined</code>.</li><li><code>{ text, userId }</code>: links to that user's page in the panel. For an admin without <code>user: [&quot;list&quot;]</code>, the server sends plain text without the ID.</li><li><code>{ text, organizationId }</code>: links to that organization's page in the panel.</li><li><code>{ text, href }</code>: follows the same safe-address rules as <code>menuLink()</code>.</li></ul>
+<p>Strings are always rendered as plain text — never as HTML, and never turned into a date. Numbers are right-aligned with tabular digits. Invalid values (such as <code>NaN</code>, <code>Infinity</code>, an invalid <code>Date</code>, an arbitrary object or an unsafe <code>href</code>) become empty cells with one warning per column in the server log.</p>
+<h2 id="permissions">Permissions</h2>
+<ul><li>The server checks the admin's role on every request. Unknown pages and pages that a role may not open return the same 404 response (<code>PAGE_NOT_FOUND</code>), and <code>load</code> is not called.</li><li><strong>Role assignment and higher-role protection:</strong> each custom page adds a role power (<code>dashboard:view-page:&lt;id&gt;</code>), just like <a href="../actions/#permissions">custom actions</a>. An admin who cannot open a page cannot assign a role that can. As a result, if you give a page only to <code>support</code> without listing <code>admin</code>, an <code>admin</code> without the <code>support</code> role can no longer manage <code>support</code> users. List <code>admin</code> in <code>roles</code> as well (for example, <code>roles: [&quot;admin&quot;, &quot;support&quot;]</code>). Menu links add no power.</li><li>Opening a custom page is not written to the audit log.</li></ul>
+<h2 id="calling-authapi-inside-load-ts7022">Calling <code>auth.api</code> inside <code>load</code> (TS7022)</h2>
+<p>If <code>load</code> calls your own <code>auth.api</code> inside <code>betterAuth({ ... })</code>, TypeScript can report <code>TS7022</code> (circular type reference) or infer <code>auth</code> as <code>any</code>. Add an explicit <code>: Promise&lt;PageResult&gt;</code> return type to <code>load</code>:</p>
+<div class="code-panel"><div class="code-panel-bar"><span class="code-filename">ts</span><button type="button" class="copy-btn" data-copy-target="code-2">Copy</button></div><pre><code id="code-2"><span class="syn-kw">export</span> <span class="syn-kw">const</span> auth = <span class="syn-fn">betterAuth</span>({
+  <span class="syn-cm">// ...</span>
+  plugins: [
+    <span class="syn-fn">admin</span>(),
+    <span class="syn-fn">adminPanel</span>({
+      pages: [
+        <span class="syn-fn">customPage</span>({
+          id: <span class="syn-str">&quot;recent-users&quot;</span>,
+          label: <span class="syn-str">&quot;Recent users&quot;</span>,
+          columns: { email: <span class="syn-str">&quot;Email&quot;</span>, name: <span class="syn-str">&quot;Name&quot;</span> },
+          load: <span class="syn-kw">async</span> ({ page, pageSize }): Promise&lt;PageResult&gt; =&gt; {
+            <span class="syn-kw">const</span> listed = <span class="syn-kw">await</span> auth.api.<span class="syn-fn">listUsers</span>({
+              query: { limit: pageSize, offset: (page - <span class="syn-num">1</span>) * pageSize },
+              headers: <span class="syn-kw">new</span> <span class="syn-fn">Headers</span>(),
+            });
+            <span class="syn-kw">return</span> {
+              rows: listed.users.<span class="syn-fn">map</span>((user) =&gt; ({
+                email: { text: user.email, userId: user.id },
+                name: user.name,
+              })),
+              total: listed.total,
+            };
+          },
+        }),
+      ],
+    }),
+  ],
+});</code></pre></div>
+      </article>
+
+      <div class="docs-meta">
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/edit/master/docs/pages.md">Edit this page on GitHub</a>
+      </div>
+
+      <nav class="docs-pager" aria-label="Documentation pages">
+        <a class="docs-pager-link" href="../actions/"><span class="docs-pager-label">Previous</span><span class="docs-pager-title">Custom actions</span></a>
+        <a class="docs-pager-link is-next" href="../access/"><span class="docs-pager-label">Next</span><span class="docs-pager-title">Access and security</span></a>
+      </nav>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <ul>
+        <li><a href="#options">Options</a></li>
+        <li><a href="#what-load-receives-and-returns">What load receives and returns</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#calling-authapi-inside-load-ts7022">Calling auth.api inside load (TS7022)</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-links">
+        <a href="../../docs/">Docs</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard">GitHub</a>
+        <a href="https://www.npmjs.com/package/better-auth-panel">npm</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/ROADMAP.md">Roadmap</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/Tranthanh98/better-auth-dashboard/blob/master/LICENSE">License</a>
+        <a href="https://github.com/sponsors/Tranthanh98">GitHub Sponsors</a>
+        <a href="https://ko-fi.com/thanhtran2412">Ko-fi</a>
+      </div>
+      <div class="footer-meta">
+        <a href="https://bythanh.dev/">More about Thanh Tran</a>
+        <span>Not affiliated with Better Auth.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

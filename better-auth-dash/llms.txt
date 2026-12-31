@@ -1,6 +1,6 @@
 # Better Auth Panel
 
-> The open-source admin panel and dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, custom actions, audit logs and analytics inside your own app at `/api/auth/dashboard`, with no extra server.
+> The open-source admin panel and dashboard plugin for Better Auth. Add one line to your config to manage users, organizations, teams, sessions, custom actions, custom pages, audit logs and analytics inside your own app at `/api/auth/dashboard`, with no extra server.
 
 ## Setup
 
@@ -10,6 +10,7 @@
 
 - [Configuration](https://better-auth-panel.bythanh.dev/docs/configuration/index.md): Plugin options, theming and additionalFields configuration for Better Auth Panel.
 - [Custom actions](https://better-auth-panel.bythanh.dev/docs/actions/index.md): Add custom buttons and server-side actions to user and organization pages in Better Auth Panel.
+- [Custom pages](https://better-auth-panel.bythanh.dev/docs/pages/index.md): Add your own data pages and menu links to Better Auth Panel with one server function.
 - [Access and security](https://better-auth-panel.bythanh.dev/docs/access/index.md): First admin setup, limited dashboard roles, sign-in security and the security model.
 - [Audit log](https://better-auth-panel.bythanh.dev/docs/audit-log/index.md): Opt-in audit log for admin actions and user account events in your own database.
 - [Analytics](https://better-auth-panel.bythanh.dev/docs/analytics/index.md): Opt-in sign-in counts, active users, cohort retention and country map configuration.
